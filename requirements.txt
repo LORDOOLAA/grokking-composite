@@ -1,0 +1,9 @@
+# Versions the analysis, figures, tables and PDF in this archive were produced with.
+# Python 3.10.12 was used for the analysis pipeline.
+numpy==2.2.6
+matplotlib==3.10.9
+
+# The training runs are NOT part of the reproduction path and torch is not needed to run
+# reproduce.sh. For the record, the runs used python 3.11.17 and torch 2.5.1+cu121; the full
+# record is data/environment_stageA.jsonl. The model is the authors' reference implementation at
+# github.com/PerceptronV/grokking-capacity, commit 154fbf244687d57a8d1cc8c2db1e2d525af46caf.

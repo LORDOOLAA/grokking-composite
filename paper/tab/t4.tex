@@ -1,0 +1,29 @@
+\begin{table}[h!]
+\centering
+\caption{\textbf{Post-hoc sensitivity check, not the pre-registered analysis.} Onset under the pre-registered first-crossing estimator and under a smooth estimator, which is the width where a ridge-penalised logistic fit to the per-seed positive-delay indicator crosses probability $0.5$. Brackets are $95\%$ bootstrap intervals over seeds. $r_{\rm first}$ uses the pre-registered offset $\delta_{\rm onset}=-0.209$; $r_{\rm smooth}$ uses the offset fitted on the primes under the same smooth estimator, $\delta=-0.391$, which is itself extrapolated (see text). Nothing in this table replaces the pre-registered verdicts of Table~\ref{tab:rules}.}
+\label{tab:sensitivity}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rcccccc}
+\toprule
+$n$ & onset, first crossing & onset, smooth [95\% CI] & shift & $r_{\rm first}$ & $r_{\rm smooth}$ & call, smooth \\
+\midrule
+98 & 5.019 & 4.879 [4.802, 4.922] & -0.140 & +0.040 & +0.083 & hold \\
+100 & 4.989 & 4.653 [4.017, 4.816] & -0.335 & -0.018 & -0.171 & hold \\
+105 & 5.162 & 4.883 [4.714, 4.958] & -0.278 & +0.087 & -0.010 & hold \\
+106 & 5.109 & 4.998 [4.954, 5.030] & -0.111 & +0.020 & +0.091 & hold \\
+108 & 5.369 & 4.922 [4.759, 5.015] & -0.447 & +0.253 & -0.012 & hold \\
+110 & 5.238 & 4.996 [4.899, 5.053] & -0.241 & +0.095 & +0.036 & hold \\
+114 & 5.390 & 5.130 [5.019, 5.203] & -0.261 & +0.195 & +0.117 & hold \\
+117 & 5.140 & 4.956 [4.694, 5.072] & -0.184 & -0.094 & -0.096 & hold \\
+119 & 5.351 & 5.022 [4.812, 5.111] & -0.329 & +0.091 & -0.056 & hold \\
+121 & 5.833 & 5.282 [5.110, 5.394] & -0.551 & +0.547 & +0.179 & \textbf{break} \\
+125 & 5.487 & 5.181 [4.759, 5.331] & -0.307 & +0.150 & +0.026 & hold \\
+130 & 5.540 & 5.275 [5.052, 5.379] & -0.265 & +0.139 & +0.056 & hold \\
+134 & 5.541 & 5.342 [5.266, 5.394] & -0.199 & +0.089 & +0.072 & hold \\
+135 & 5.606 & 5.335 [5.190, 5.408] & -0.271 & +0.141 & +0.052 & hold \\
+138 & 5.937 & 5.538 [5.450, 5.610] & -0.399 & +0.433 & +0.215 & \textbf{break} \\
+143 & 5.776 & 5.046 [2.164, 5.410] & -0.729 & +0.205 & -0.342 & \textbf{break} \\
+\bottomrule
+\end{tabular}
+\end{table}

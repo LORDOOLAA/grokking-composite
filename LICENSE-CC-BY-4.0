@@ -1,0 +1,15 @@
+The manuscript (paper/main.tex, paper/main.pdf), the figures in paper/fig, the table sources in
+paper/tab, the ledgers in data/ and the pre-registration in prereg/ are licensed under the Creative
+Commons Attribution 4.0 International licence (CC BY 4.0).
+
+You are free to share (copy and redistribute the material in any medium or format) and to adapt
+(remix, transform, and build upon the material) for any purpose, including commercially, provided
+you give appropriate credit, provide a link to the licence, and indicate if changes were made.
+
+The full legal code of the licence is at https://creativecommons.org/licenses/by/4.0/legalcode
+and a human-readable summary is at https://creativecommons.org/licenses/by/4.0/
+
+Suggested attribution: Adel Abbas, "Does the capacity law of grokking survive composite moduli?",
+2026.
+
+The code in code/ and pipeline/ is licensed under the MIT licence in LICENSE.
