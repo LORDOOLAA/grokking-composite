@@ -4,10 +4,13 @@
 analysis.} The smooth crossing is the width where a ridge-penalised logistic fit to the per-seed
 indicator $\log_{10}T_{\rm mem}>\log_{10}T_{\rm gen}$ crosses probability $0.5$. The smooth
 residual is quoted against the prime offset refitted under the same smooth estimator
-($\delta=0.191$); with the pre-registered $\delta=0.180$ held fixed it is $-0.114$ dex at $5.8$
-standard errors, with $11$ of $16$ moduli inside $\tau$. The rank correlation, the slope and the
-onset-minus-crossover difference are computed with the same estimator on both axes, and the last row of the table is that difference, not a physical delay (Section~\ref{sec:partial}). Nothing here replaces the pre-registered
-verdicts of Table~\ref{tab:rules}.}
+($\delta=0.191$); with the pre-registered $\delta=0.180$ held fixed it is $-0.114$ dex, with $11$
+of $16$ moduli inside $\tau$. The recovered budget is the inversion of Eq.~\eqref{eq:keff} applied
+to the smooth crossing, and the rank correlation, the slope and the onset-minus-crossover difference
+are computed with the same estimator on both axes. The last row is a diagnostic of the two offsets rather than a duration
+(Section~\ref{sec:partial}): by Eq.~\eqref{eq:identity} it is the empirical difference of the two
+residuals plus the prime offset of $-0.389$.} Nothing here replaces the pre-registered verdicts of
+Table~\ref{tab:permodulus}.
 \label{tab:crosssens}
 \footnotesize
 \setlength{\tabcolsep}{6pt}
@@ -16,7 +19,8 @@ verdicts of Table~\ref{tab:rules}.}
  & pre-registered & smooth (post-hoc) \\
 \midrule
 mean crossover residual (dex) & $-0.115$ & $-0.125$ \\
-residual in standard errors from zero & $5.8$ & $6.4$ \\
+recovered budget $K_{\rm eff}/K$, mean & $0.84$ & $0.83$ \\
+recovered budget $K_{\rm eff}/K$, range & $0.67$ to $1.01$ & $0.68$ to $0.99$ \\
 moduli inside $\tau=0.176$ & $12/16$ & $10/16$ \\
 Spearman $\rho$ (crossing, onset) & $+0.859$ & $+0.903$ \\
 OLS slope, onset on crossing & $+1.224$ & $+1.045$ \\

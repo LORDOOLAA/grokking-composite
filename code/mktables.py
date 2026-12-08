@@ -122,7 +122,12 @@ L3 += [r'\midrule',
        r'\bottomrule', r'\end{tabular}', r'\end{table}']
 
 os.makedirs(OUT, exist_ok=True)
-for name, lines in (('t1', L1), ('t2', L2), ('t3', L3)):
+# t2 (the verdict table) is superseded by code/keff.py, which writes tab/t2.tex as the
+# rival-information-budget table and tab/t7.tex as the per-modulus budget.  t1 is written as a
+# draft: the typeset tab/t1.tex carries two columns this script does not build (the bootstrap
+# unidentified fraction u and the onset-minus-crossover difference), and is the source the paper
+# includes, so the draft is written beside it rather than over it.
+for name, lines in (('t1_generated', L1), ('t3', L3)):
     open('%s/%s.tex' % (OUT, name), 'w').write('\n'.join(lines) + '\n')
 
 print('=== checks vs stageB_results.md')

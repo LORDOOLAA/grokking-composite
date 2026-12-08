@@ -15,8 +15,8 @@ about thirty seconds.
 | `data/ledger_stageA.jsonl` | the Stage A ledger (prime multiplication), used for the baseline offsets |
 | `data/environment_stageA.jsonl` | hardware and library record for the Stage A runs |
 | `pipeline/` | the code that produced the runs: `runner.py` (resumable driver), `law.py` (published law constants, nothing fitted), `analyze.py` (the pre-registered estimators), `timing.py`, `verify_stageB.py`, `kaggle_driver.py`, and the Kaggle notebook |
-| `code/` | the analysis and the artefacts: `an_stageB.py`, `figdata.py`, `makefigs.py`, `fixfigs.py`, `mktables.py`, `sens.py`, `sens_cross.py`, and `speccurve/`, the specification curve behind Section 4.10 and Appendix C (`sc.py` builds the grid and the residual matrix from the ledgers, `sc2.py` computes both populations, Tables 7 and 8 and Figure 6) |
-| `paper/` | `main.tex`, `main.pdf`, the four figures as PDF and PNG, and the table sources |
+| `code/` | the analysis and the artefacts: `an_stageB.py`, `figdata.py`, `makefigs.py`, `fixfigs.py`, `mktables.py`, `sens.py`, `sens_cross.py`, `keff.py` (the effective information budget, the variance decomposition and the sources of Tables 2 and 3), `levels.py` (the level errors at the measured crossing, quoted in the Discussion), `split_test.py` (the held-out prediction and the ten-covariate split test of Section 4.5), and `speccurve/`, the specification curve behind Section 4.4 and Appendix C (`sc.py` builds the grid and the residual matrix from the ledgers, `sc2.py` computes both populations, the appendix tables and Figure 6) |
+| `paper/` | `main.tex`, `main.pdf`, the five numbered figures as PDF and PNG, the specification curve as PNG, and the table sources |
 
 ## Reproduce
 
@@ -25,14 +25,18 @@ sh reproduce.sh
 ```
 
 The script rebuilds the cell statistics, the per-modulus crossings and onsets with their bootstrap
-intervals, figures F1 to F4, tables T1 to T3, and the numbers behind the post-hoc sensitivity
-tables T4 and T5, then the specification curve, then compiles `paper/main.pdf`. It needs `python3` with
+intervals, figures F1 to F4, the table sources, the effective information budget, the variance
+decomposition, and the numbers behind the post-hoc sensitivity tables, then the specification
+curve, then compiles `paper/main.pdf`. `paper/tab/t1.tex` is typeset by hand from the numbers this
+prints and is the source the paper includes; `mktables.py` writes its own draft of it to
+`t1_generated.tex` rather than over it. It needs `python3` with
 `numpy`, `matplotlib` and `scipy`, and `pdflatex`. If `booktabs` is
 not installed the table sources fall back to plain rules and still compile.
 
 This was tested on a clean unpack of this archive: `unzip`, `sh reproduce.sh`, under a minute, a
-22-page `paper/main.pdf`. The specification-curve step reads only the two ledgers and takes about a
-second; it prints the numbers in Section 4.10 and writes both appendix tables and Figure 6. The analysis path takes no GPU and no network.
+25-page `paper/main.pdf`. The specification-curve step reads only the two ledgers and takes about a
+second; it prints the numbers in Section 4.4 and Appendix C and writes both appendix tables and
+Figure 6. The analysis path takes no GPU and no network.
 
 ## Software versions
 
@@ -43,7 +47,7 @@ The numbers, figures and tables were produced with:
 - matplotlib 3.10.9
 - a TeX installation with `pdflatex`; `booktabs` is used if present and not required
 
-`requirements.txt` pins the two Python packages. The training runs are not part of the reproduction
+`requirements.txt` pins the three Python packages. The training runs are not part of the reproduction
 path and do not need torch; they used Python 3.11.17 and torch 2.5.1+cu121, recorded in
 `data/environment_stageA.jsonl`. The model and the training loop are the reference implementation at
 `github.com/PerceptronV/grokking-capacity`, commit `154fbf2`. That repository is not copied into this
@@ -87,12 +91,27 @@ censored and carries no `e_val98`.
   cap.
 - Two random-label runs at `n=108` carry wall times inflated by a machine suspend. Their epoch and
   accuracy fields are normal, and no quantity in the paper reads wall time.
-- The onset estimator is grid-limited. The paper's Section 6 lists the consequences and Section 4.7
+- The onset estimator is grid-limited. The paper's Section 6 lists the consequences and Section 4.4
   reports a post-hoc smooth estimator that removes the two extreme values.
 - The crossing estimator is not grid-limited in the same way. Section 4.8 repeats the post-hoc check
   for it: a smooth crossing moves a modulus by a median of 0.014 dex (maximum 0.039), against 0.274
   dex (maximum 0.729) for the onset, so the crossover results do not depend on how the crossing is
   measured.
+
+## Revision record
+
+The paper was revised before submission. Two claims in an earlier version are withdrawn, and the
+paper identifies them where it states the withdrawal.
+
+- The earlier headline was a count, twelve of sixteen moduli inside a tolerance. It is now a
+  measurement, the effective information budget recovered by inverting the law, and the count
+  survives only as a secondary summary.
+- The code, both run ledgers and the pre-registration were added to this archive; earlier versions of
+  the paper are in the repository history.
+- The two robustness analyses in Sections 4.4 and 4.8 and the split test in Section 4.5 are post-hoc,
+  run after the pre-registered analysis. The pre-registered estimators remain primary throughout.
+- Formatting was brought into line with the journal's submission requirements: abstract length,
+  keyword count, and the heading "Statements and Declarations".
 
 ## Licence
 
@@ -101,6 +120,3 @@ Two licences, split by material:
 - **MIT** (`LICENSE`) for the code in `code/` and `pipeline/`.
 - **CC BY 4.0** (`LICENSE-CC-BY-4.0`) for the manuscript, the figures, the table sources, the ledgers
   and the pre-registration.
-
-If you would rather have one licence for the whole archive, MIT for everything is the simpler
-choice; say so in the repository and drop `LICENSE-CC-BY-4.0`.

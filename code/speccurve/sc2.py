@@ -124,7 +124,7 @@ fig.savefig('speccurve.png', dpi=200, bbox_inches='tight')
 print('figure written')
 
 
-# Table 8: identified against substituted mean residual in every partially substituted cell
+# Table 9: identified against substituted mean residual in every partially substituted cell
 cells = {}
 for i,sp in enumerate(specs):
     if sp['base'] != 'prereg' or sp['agg'] != 'mean':

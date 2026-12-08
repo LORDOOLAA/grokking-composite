@@ -1,19 +1,26 @@
 \begin{table}[t]
 \centering
-\caption{Pre-registered decision rules on the 16 composites. A modulus holds when the measured crossing lies within $\tau=0.176$ dex of the capacity-law prediction; residuals are measured minus prediction.}
-\label{tab:rules}
+\caption{Four candidate information budgets for the memorisation cost $K$, each recalibrated on
+the four primes by the same median-offset rule before it is scored on the composites, so that the
+offset absorbs whatever level error a form carries. Residuals are measured minus the variant's own
+prime-calibrated prediction, in dex of parameter count, over the sixteen composites. The last
+column is how far the variant moves the law's own crossover, $L(n)-L_{\rm var}(n)$. Dropping the
+logarithmic term is not separable here: the refitted offset ($1.296$ dex) absorbs the level and only
+the scatter changes. The factored budget is not a re-parameterisation but a different claim, that
+the network stores the prime-power sub-tables instead of the whole table; it is wrong by more than
+the whole tolerance at every modulus where the two budgets differ. Within the factored row the
+shift is $0.00$ at $n=121$ and $n=125$, where the two budgets coincide, so those two moduli sit
+outside the printed range.}
+\label{tab:budgets}
 \footnotesize
-\begin{tabular}{lccccccc}
+\begin{tabular}{lrrrrrr}
 \toprule
-quantity & holds & breaks & mean $\pm$ SE & SD & range & SD ratio & $F(15,3)$, $p$ \\
- & (of 16) & & \multicolumn{5}{c}{residual over the 16 composites} \\
+budget for $K$ & $\delta$ & mean $r$ & SD & RMSE & worst $|r|$ & shift in $L(n)$ \\
 \midrule
-crossover & 12 & 100, 117, 119, 143 & $-0.115$ $\pm$ 0.020 & 0.079 & $-0.234$ to +0.004 & 9.0 & $80$, $0.002$ \\
-onset & 11 & 108, 114, 121, 138, 143 & +0.148 $\pm$ 0.040 & 0.160 & $-0.094$ to +0.547 & 2.5 & $6.3$, $0.078$ \\
-\midrule
-\multicolumn{8}{l}{onset $=a+b\cdot$ crossover: $b=+1.224$, $R^2=0.66$} \\
-\multicolumn{8}{l}{Spearman(crossover, onset) $=+0.859$, permutation $p=0.0002$} \\
-\multicolumn{8}{l}{after partialling $L(n)$ out of both: Pearson $r=+0.07$, Spearman $\rho=-0.05$ ($p=0.87$)} \\
+$\alpha n^{2}\log_2(n+2)$ & $+0.180$ & $-0.116$ & $0.079$ & $0.139$ & $0.235$ & -- \\
+$\alpha n^{2}\log_2 n$ & $+0.183$ & $-0.116$ & $0.079$ & $0.139$ & $0.235$ & $<0.01$ \\
+$\alpha n^{2}$, log term dropped & $+1.296$ & $-0.116$ & $0.090$ & $0.146$ & $0.300$ & $1.04$ to $1.22$ \\
+$\alpha\sum_i q_i^{2}\log_2(q_i+2)$ & $+0.180$ & $+1.649$ & $0.924$ & $1.876$ & $2.835$ & $0.86$ to $2.95$ \\
 \bottomrule
 \end{tabular}
 \end{table}
