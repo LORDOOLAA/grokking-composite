@@ -127,7 +127,10 @@ os.makedirs(OUT, exist_ok=True)
 # draft: the typeset tab/t1.tex carries two columns this script does not build (the bootstrap
 # unidentified fraction u and the onset-minus-crossover difference), and is the source the paper
 # includes, so the draft is written beside it rather than over it.
-for name, lines in (('t1_generated', L1), ('t3', L3)):
+DRAFT1 = ('% Draft cross-check written by code/mktables.py. The paper includes paper/tab/t1.tex,\n'
+          '% typeset by hand, which carries two columns this script does not build: the bootstrap\n'
+          '% unidentified fraction u and the onset-minus-crossover difference. Nothing inputs this file.')
+for name, lines in (('t1_generated', [DRAFT1] + L1), ('t3', L3)):
     open('%s/%s.tex' % (OUT, name), 'w').write('\n'.join(lines) + '\n')
 
 print('=== checks vs stageB_results.md')

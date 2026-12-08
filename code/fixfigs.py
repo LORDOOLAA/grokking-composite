@@ -13,6 +13,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.patches import Rectangle
 import makefigs as M
 
 P, C, STYLE, TAU, GROUPS = M.P, M.C, M.STYLE, M.TAU, M.GROUPS
@@ -86,34 +87,30 @@ def f4():
     ax.set_xlim(93, 149)
     ax.set_ylim(-0.57, 0.34)
     ax.set_xticks([100, 110, 120, 130, 140])
-    ax.set_title('(a) delay per modulus', fontsize=7.4, loc='left')
+    ax.set_title('(a) onset minus crossover', fontsize=7.4, loc='left')
 
     ax = axes[1]
-    xs = np.array([C[n]['cross'] for n in cn])
-    ys = np.array([C[n]['onset'] for n in cn])
-    lim = np.array([5.08, 5.92])
-    ax.plot(lim, lim, color='0.65', lw=0.8, ls=':', zorder=1)
-    ax.plot(lim, lim - 0.389, color='0.15', lw=0.9, ls='-', zorder=1)
-    ax.plot(lim, lim - 0.166, color='0.15', lw=0.9, ls='--', zorder=1)
-    for g in ('sqfree3', 'nsf', 'tierB'):
+    xr = np.array([C[n]['r_cross'] for n in cn])
+    yr = np.array([C[n]['r_onset'] for n in cn])
+    lim = 0.3
+    ax.axhline(0.0, color='0.55', lw=0.7, zorder=1)
+    ax.axvline(0.0, color='0.55', lw=0.7, zorder=1)
+    ax.add_patch(Rectangle((-TAU, -TAU), 2 * TAU, 2 * TAU, fill=False, ec='0.55',
+                           ls=(0, (4, 3)), lw=0.7, zorder=1))
+    for g in ('sqfree3', 'tierB', 'nsf'):
         m = np.array([C[n]['group'] == g for n in cn])
         sx = STYLE[g]
-        ax.plot(xs[m], ys[m], sx['marker'], color=sx['color'], ms=sx['ms'], ls='none', zorder=3)
-    rho, p = perm_p(list(xs), list(ys))
-    fit = ols(list(ys), [[v] for v in xs])
-    ax.text(0.035, 0.965, '$\\rho=%+.2f$, $p=%.4f$\nslope $%+.2f$, $R^2=%.2f$'
-            % (rho, p, fit['beta'][1], fit['r2']), transform=ax.transAxes, va='top', ha='left',
-            fontsize=6.2, bbox=dict(fc='white', ec='none', alpha=0.85, pad=1.6))
-    ax.plot([], [], color='0.65', lw=0.8, ls=':', label='onset $=$ crossover')
-    ax.plot([], [], color='0.15', lw=0.9, ls='-', label='primes  $-0.389$')
-    ax.plot([], [], color='0.15', lw=0.9, ls='--', label='composites  $-0.166$')
-    ax.legend(loc='lower right', fontsize=5.9, frameon=True, framealpha=0.92, borderpad=0.3,
-              labelspacing=0.25, handlelength=1.9, handletextpad=0.5)
-    ax.set_xlim(*lim)
-    ax.set_ylim(*lim)
-    ax.set_xlabel(r'crossover  $\log_{10}P$')
-    ax.set_ylabel(r'onset  $\log_{10}P$')
-    ax.set_title('(b) onset tracks crossover', fontsize=7.4, loc='left')
+        ax.plot(xr[m], yr[m], sx['marker'], color=sx['color'], ms=sx['ms'], ls='none', zorder=3)
+    rho, p = perm_p(list(xr), list(yr))
+    fit = ols(list(yr), [[v] for v in xr])
+    ax.text(0.965, 0.96, '$\\rho_S=%+.2f$, $p=%.2f$\nslope $%+.2f$, $R^2=%.2f$'
+            % (rho, p, fit['beta'][1], fit['r2']), transform=ax.transAxes, va='top', ha='right',
+            fontsize=6.2)
+    ax.set_xlim(-lim, lim)
+    ax.set_ylim(-lim, lim)
+    ax.set_xlabel(r'crossing residual $r_{\rm cross}$ (dex)')
+    ax.set_ylabel(r'onset residual $r_{\rm onset}$ (dex)')
+    ax.set_title('(b) no relation once $L(n)$ is removed', fontsize=7.4, loc='left')
     group_legend(fig, groups=('prime', 'sqfree3', 'tierB', 'nsf'), ncol=4)
     save(fig, 'f4_delay')
 

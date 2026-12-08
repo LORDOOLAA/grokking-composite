@@ -3,8 +3,10 @@
 Data, code and manuscript for a pre-registered test of the Song and Ye capacity law on sixteen
 composite moduli under multiplication.
 
-Everything reported in the paper regenerates from `data/` with one command. No GPU, no network,
-about thirty seconds.
+Every number in the paper is computed from `data/` by the scripts here, and one command runs the
+whole chain: it rebuilds the figures and the generated table sources, then compiles the paper. Four
+table sources and Figure 1 are static files shipped with the archive, as the paper says. No GPU, no
+network, about a minute.
 
 ## Layout
 
@@ -25,11 +27,12 @@ sh reproduce.sh
 ```
 
 The script rebuilds the cell statistics, the per-modulus crossings and onsets with their bootstrap
-intervals, figures F1 to F4, the table sources, the effective information budget, the variance
+intervals, the paper's Figures 2 to 5 (files `f1` to `f4`), the table sources, the effective information budget, the variance
 decomposition, and the numbers behind the post-hoc sensitivity tables, then the specification
 curve, then compiles `paper/main.pdf`. `paper/tab/t1.tex` is typeset by hand from the numbers this
 prints and is the source the paper includes; `mktables.py` writes its own draft of it to
-`t1_generated.tex` rather than over it. It needs `python3` with
+`t1_generated.tex` rather than over it. That draft is a cross-check, not an input: nothing in
+`paper/` includes it. It needs `python3` with
 `numpy`, `matplotlib` and `scipy`, and `pdflatex`. If `booktabs` is
 not installed the table sources fall back to plain rules and still compile.
 

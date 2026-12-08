@@ -1,6 +1,6 @@
 """Song & Ye (arXiv 2605.09724 v3) fitted timescale laws and parameter counts.
 
-Constants are the window-fit values quoted in Section 5.1 of the paper
+Constants are the window-fit values quoted in Section 3.3 of this paper
 (rounded as printed there). Nothing here is fitted by us.
   T_gen = A * n**a * P**(-b)
   T_mem = B * exp(gamma * f),   f = K / (C * P)

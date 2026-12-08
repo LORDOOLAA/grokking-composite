@@ -23,6 +23,17 @@ D = json.load(open(os.path.join(WORK, 'figdata.json')))
 P = {int(k): v for k, v in D['primes'].items()}
 C = {int(k): v for k, v in D['composites'].items()}
 DELTA_CROSS, DELTA_ONSET, TAU = 0.180, -0.209, 0.176
+# printed law constants of Song and Ye; none of them is fitted here
+LAW = dict(A=8.02e8, a=-0.452, b=1.11, B=2.94, gamma=15.5, C=0.784933, alpha=0.5)
+
+
+def law_curves(n, xs):
+    """The two laws of Eqs. (2) and (3) at modulus n, as log10 T against log10 P."""
+    K = LAW['alpha'] * n * n * math.log2(n + 2)
+    lg = [math.log10(LAW['A']) + LAW['a'] * math.log10(n) - LAW['b'] * x for x in xs]
+    lm = [math.log10(LAW['B']) + LAW['gamma'] * K / (LAW['C'] * (10.0 ** x)) / math.log(10)
+          for x in xs]
+    return lg, lm
 OUT = os.path.join(ROOT, 'paper', 'fig')
 
 STYLE = {
@@ -70,11 +81,16 @@ def f1():
         ym = [math.log10(c['Tmem']) for c in cells if c['Tmem']]
         ax.plot(xg, yg, '-o', color='#0072B2', ms=2.4, lw=1.0)
         ax.plot(xm, ym, '-s', color='#D55E00', ms=2.2, lw=1.0)
+        xl = np.linspace(min(xg + xm) - 0.03, max(xg + xm) + 0.03, 200)
+        lg, lm = law_curves(n, xl)
+        ax.plot(xl, lg, ls='--', color='#0072B2', lw=1.0)
+        ax.plot(xl, lm, ls='--', color='#D55E00', lw=1.0)
         ax.axvline(d['cross'], color='0.25', ls='--', lw=0.9)
         ax.axvline(d['onset'], color='0.25', ls=':', lw=0.9)
         ax.set_title(titles[n], pad=2)
         ax.set_xlim(min(xg + xm) - 0.03, max(xg + xm) + 0.03)
-        ax.set_ylim(1.25, 3.65)
+        ax.set_ylim(0.95, 4.55)
+        ax.set_yticks([1, 2, 3, 4])
     for ax in axes[-1]:
         ax.set_xlabel(r'$\log_{10}$ parameters $P$')
     for ax in axes[:, 0]:
@@ -82,8 +98,9 @@ def f1():
     h = [Line2D([], [], color='#0072B2', marker='o', ms=2.8, lw=1.0, label=r'$T_{\mathrm{gen}}$ (task labels)'),
          Line2D([], [], color='#D55E00', marker='s', ms=2.8, lw=1.0, label=r'$T_{\mathrm{mem}}$ (random labels)'),
          Line2D([], [], color='0.25', ls='--', lw=0.9, label='measured crossover'),
-         Line2D([], [], color='0.25', ls=':', lw=0.9, label='measured onset')]
-    fig.legend(handles=h, loc='lower center', ncol=4, bbox_to_anchor=(0.5, -0.035),
+         Line2D([], [], color='0.25', ls=':', lw=0.9, label='measured onset'),
+         Line2D([], [], color='0.35', ls='--', lw=1.0, label='fitted law, same colour')]
+    fig.legend(handles=h, loc='lower center', ncol=5, bbox_to_anchor=(0.5, -0.035),
                handletextpad=0.5, columnspacing=1.4)
     fig.tight_layout(h_pad=1.4, w_pad=0.4)
     save(fig, 'f1_mechanism')

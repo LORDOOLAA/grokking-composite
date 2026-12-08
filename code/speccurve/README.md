@@ -1,6 +1,6 @@
-# Specification curve (Section 4.10 and Figure 6)
+# Specification curve (Appendix C and Figure 6)
 
-Everything in Section 4.10 and Figure 6 of the paper is produced by these files from the
+Everything in Appendix C and Figure 6 of the paper is produced by these files from the
 ledgers in `../../data/`.
 
 - `sc.py` builds the grid (`specs.json`) and the matrix of onset residuals it is applied to
@@ -29,7 +29,7 @@ The grid is the full cross of five design axes, 5 x 3 x 3 x 2 x 4 = 360:
 
 | axis | levels |
 | --- | --- |
-| threshold rule | `prereg` (all seeds positive), `val99` (final validation accuracy 0.99), `median` (median matched threshold), `strict` (monotone strict), `smooth` (logistic, Section 4.8) |
+| threshold rule | `prereg` (all seeds positive), `val99` (final validation accuracy 0.99), `median` (median matched threshold), `strict` (monotone strict), `smooth` (logistic, Section 4.4) |
 | fit window | `full`, `narrow`, `lower` |
 | seed rule | `all`, `nocens` (drop unresolved seeds), `min8` (minimum-of-eight) |
 | prime baseline | `prereg` (printed offsets), `reest` (offsets re-estimated under the same rule) |
@@ -38,4 +38,4 @@ The grid is the full cross of five design axes, 5 x 3 x 3 x 2 x 4 = 360:
 Reproduce with:
 
     python3 sc.py     # rebuild specs.json and R.npy from the ledgers
-    python3 sc2.py    # every number in Section 4.10 and Figure 6
+    python3 sc2.py    # every number in Appendix C and Figure 6

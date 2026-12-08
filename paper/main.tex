@@ -708,7 +708,7 @@ estimators, not a physical delay: by Eq.~\eqref{eq:identity} it is the differenc
 residuals less $0.389$. Horizontal lines mark the prime median ($-0.389$ over four primes, black
 squares) and the composite median ($-0.171$ over sixteen composites). (b) Onset residual against
 crossover residual, both measured after removing $L(n)$, with the $\pm\tau$ tolerance square and
-the least-squares line (slope $+0.13$, $R^2=0.00$); the rank correlation is $-0.05$ ($p=0.87$).
+the least-squares fit (slope $+0.13$, $R^2=0.00$); the rank correlation is $-0.05$ ($p=0.87$).
 Once $L(n)$ is removed the two estimators carry no shared information.}
 \label{fig:delay}
 \end{figure}
@@ -996,7 +996,12 @@ The effective budget of Section~\ref{sec:budget} and the variance decomposition 
 Section~\ref{sec:spread} are computed by \texttt{code/keff.py}, which reads only the two ledgers and
 the printed law constants, and which writes the sources of Tables~\ref{tab:keff} and~\ref{tab:budgets}.
 \texttt{code/levels.py} and \texttt{code/split\char`\_test.py} compute the level errors and the split test of
-Section~\ref{sec:attrib}.
+Section~\ref{sec:attrib}. \texttt{reproduce.sh} writes the sources of
+Tables~\ref{tab:keff}, \ref{tab:budgets} and~\ref{tab:attribution} and rebuilds
+Figures~\ref{fig:mechanism} to~\ref{fig:speccurve}. Tables~\ref{tab:permodulus}, \ref{tab:component},
+\ref{tab:crosssens} and~\ref{tab:sensitivity} are static sources shipped with the archive, and
+Tables~\ref{tab:levels} and~\ref{tab:cellmeans} are set inline; Figure~\ref{fig:construction} is a
+static drawing.
 
 \section*{Statements and Declarations}
 
@@ -1015,8 +1020,8 @@ pre-registration, ran the experiments, carried out the analysis and wrote the ma
 figure code and the LaTeX source of this paper are at
 \url{https://github.com/LORDOOLAA/grokking-composite}. The archive will be deposited on
 acceptance, and its DOI \zenodoDOI{} will resolve to the exact snapshot used here. The two commit hashes that fix the pre-registration and the Stage~A
-offsets are given in the Reproducibility section, and \texttt{reproduce.sh} regenerates every table
-and figure from the ledgers.
+offsets are given in the Reproducibility section, and \texttt{reproduce.sh} regenerates the figures and the
+table sources listed in the Reproducibility section from the ledgers.
 
 \paragraph{Consent to participate.} Not applicable: the study involves no human participants.
 

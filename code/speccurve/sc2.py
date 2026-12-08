@@ -1,4 +1,5 @@
 import json
+import os
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -120,7 +121,9 @@ ax2.set_xlim(0,1); ax2.set_xticks([0,0.2,0.4,0.6,0.8,1.0]); ax2.set_xlabel('shar
 ax2.set_title('(b) share holding by level;  n printed (blue: all 360, orange: identified only)', fontsize=9.5, loc='left')
 ax2.tick_params(labelsize=7)
 for sp in ('top','right'): ax2.spines[sp].set_visible(False)
-fig.savefig('speccurve.png', dpi=200, bbox_inches='tight')
+OUTPNG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'paper', 'fig',
+                  'speccurve.png')
+fig.savefig(OUTPNG, dpi=200, bbox_inches='tight')
 print('figure written')
 
 
