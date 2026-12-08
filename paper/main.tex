@@ -130,9 +130,13 @@ where the measurement is fragile, and Section~\ref{sec:conclusion} closes.
 \citet{power2022} introduced grokking on small algorithmic tasks. For modular addition the
 learned solution is a Fourier circuit, and progress measures built on that circuit predict the
 transition before validation accuracy moves \citep{nanda2023}. \citet{chughtai2023} generalise
-the circuit account to group composition through a representation-theoretic construction. These
-accounts explain what the network computes; they do not predict the parameter count at which
-the transition happens, which is the question we test.
+the circuit account to group composition through a representation-theoretic construction. On modular addition there is also a theory of why the transition happens at all: \citet{mohamadi2024}
+show that in the kernel regime no permutation-equivariant model generalizes unless it sees a constant
+fraction of all $p$ points, and that two-layer quadratic networks which escape the kernel regime generalize
+from far fewer, which makes grokking the transition from lazy to rich behaviour. Their bounds are stated for
+any modulus $p\ge2$, though their experiments use prime $p$, and they predict no onset time as a
+function of model size. These accounts explain what the network computes, or why it transitions at all;
+none predicts the parameter count at which the transition happens, which is the question we test.
 
 \paragraph{Composite moduli.}
 Composite moduli have been studied for what they do to the learned algorithm, not for when it
@@ -164,8 +168,9 @@ the moduli are prime. \citet{fragile2026} studies grokking at roughly twelve tho
 across many seeds and report task-dependent coverage thresholds for the transition.
 
 The gap our experiment fills is narrow but real: the capacity law has been tested where
-multiplication is invertible, the composite-modulus work has been mechanistic, and the
-scaling-law work varies hyperparameters at fixed arithmetic. To our knowledge no published
+multiplication is invertible, the composite-modulus work has been mechanistic, the scaling-law work
+varies hyperparameters at fixed arithmetic, and the theory of grokking on modular addition accounts for
+why the transition happens without predicting an onset or a crossing in parameter count. To our knowledge no published
 work measures the crossing or the onset as a function of parameter count on composite moduli.
 
 \section{Methods}
@@ -903,6 +908,8 @@ arXiv:2609.10657.
 \bibitem[Khanh et al.(2026)]{normsep2026} Khanh, T. X., Hoa, T. Q., Trung, L. D., Duc, P. T.
 (2026). The norm-separation delay law of grokking: a first-principles theory of delayed
 generalization. arXiv:2603.13331.
+\bibitem[Mohamadi et al.(2024)]{mohamadi2024} Mohamadi, M. A., Li, Z., Wu, L., Sutherland, D. J.
+(2024). Why do you grok? A theoretical analysis of grokking modular addition. arXiv:2407.12332.
 \bibitem[Nanda et al.(2023)]{nanda2023} Nanda, N., Chan, L., Lieberum, T., Smith, J., Steinhardt,
 J. (2023). Progress measures for grokking via mechanistic interpretability. \emph{ICLR}.
 \bibitem[Nguyen(2026)]{discretelog2026} Nguyen, H. D. (2026). The discrete-log clock: how a
