@@ -15,7 +15,7 @@ about thirty seconds.
 | `data/ledger_stageA.jsonl` | the Stage A ledger (prime multiplication), used for the baseline offsets |
 | `data/environment_stageA.jsonl` | hardware and library record for the Stage A runs |
 | `pipeline/` | the code that produced the runs: `runner.py` (resumable driver), `law.py` (published law constants, nothing fitted), `analyze.py` (the pre-registered estimators), `timing.py`, `verify_stageB.py`, `kaggle_driver.py`, and the Kaggle notebook |
-| `code/` | the analysis and the artefacts: `an_stageB.py`, `figdata.py`, `makefigs.py`, `fixfigs.py`, `mktables.py`, `sens.py`, `sens_cross.py` |
+| `code/` | the analysis and the artefacts: `an_stageB.py`, `figdata.py`, `makefigs.py`, `fixfigs.py`, `mktables.py`, `sens.py`, `sens_cross.py`, and `speccurve/`, the specification curve behind Section 4.10 and Appendix C (`sc.py` builds the grid and the residual matrix from the ledgers, `sc2.py` computes both populations, Tables 7 and 8 and Figure 6) |
 | `paper/` | `main.tex`, `main.pdf`, the four figures as PDF and PNG, and the table sources |
 
 ## Reproduce
@@ -26,11 +26,13 @@ sh reproduce.sh
 
 The script rebuilds the cell statistics, the per-modulus crossings and onsets with their bootstrap
 intervals, figures F1 to F4, tables T1 to T3, and the numbers behind the post-hoc sensitivity
-tables T4 and T5, then compiles `paper/main.pdf`. It needs `python3` with `numpy` and `matplotlib`, and `pdflatex`. If `booktabs` is
+tables T4 and T5, then the specification curve, then compiles `paper/main.pdf`. It needs `python3` with
+`numpy`, `matplotlib` and `scipy`, and `pdflatex`. If `booktabs` is
 not installed the table sources fall back to plain rules and still compile.
 
-This was tested on a clean unpack of this archive: `unzip`, `sh reproduce.sh`, 30 seconds, a
-14-page `paper/main.pdf`. The analysis path takes no GPU and no network.
+This was tested on a clean unpack of this archive: `unzip`, `sh reproduce.sh`, under a minute, a
+22-page `paper/main.pdf`. The specification-curve step reads only the two ledgers and takes about a
+second; it prints the numbers in Section 4.10 and writes both appendix tables and Figure 6. The analysis path takes no GPU and no network.
 
 ## Software versions
 
@@ -44,8 +46,9 @@ The numbers, figures and tables were produced with:
 `requirements.txt` pins the two Python packages. The training runs are not part of the reproduction
 path and do not need torch; they used Python 3.11.17 and torch 2.5.1+cu121, recorded in
 `data/environment_stageA.jsonl`. The model and the training loop are the reference implementation at
-`github.com/PerceptronV/grokking-capacity`, commit `154fbf2`, vendored here under `pipeline/` as it
-was used.
+`github.com/PerceptronV/grokking-capacity`, commit `154fbf2`. That repository is not copied into this
+archive: `pipeline/runner.py` invokes it as a subprocess from a checkout of it, and `pipeline/` holds
+only our driver, our analysis code and the published law constants.
 
 ## Pre-registration
 
