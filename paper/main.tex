@@ -270,11 +270,14 @@ offset. From it we fixed, and committed, the two offsets
 and the dispersion of the four prime residuals, $\sigma_{\rm prime}=0.009$ dex for the crossing
 and $0.064$ dex for the onset.
 
-\emph{Stage B} ran sixteen composite moduli with the same recipe. Two deviations from the deposited
+\emph{Stage B} ran sixteen composite moduli with the same recipe. Three deviations from the deposited
 design belong here. The pre-registration specifies a twelve-width grid and Stage B ran fourteen; the
 extra two were added after Stage A, before any composite run, to keep the onset inside the grid at
 the larger moduli, and the pre-registered decision rules are unchanged by it. And Stage A itself grew
-by three widths at the top during its own run, which the Stage A record notes as A2. The width grid
+by three widths at the top during its own run, which the Stage A record notes as A2. The third is an
+omission rather than a change: Section~6 of \texttt{predictions.md} requires an environment file with
+every results zip, Stage A archived one (\texttt{data/environment\_stageA.jsonl}), and the Kaggle
+session that finished part of Stage B archived none. The width grid
 per modulus spans fourteen geometric steps from $0.80$ times the width at $L(n)-0.17$ to the width at
 $L(n)+0.40$, which places the crossing near the middle of the grid and the onset inside it for
 every modulus. The pre-registered document, with the rules below, was committed before the
@@ -360,10 +363,12 @@ confound; without them an $\omega$ effect could not be separated from a square-f
 The Stage B grid is $16$ moduli $\times$ $14$ widths $\times$ $10$ seeds $\times$ two run kinds,
 $4310$ of the $4480$ grid runs were planned and run after the random-label skip rule of
 Appendix~\ref{app:grid}, and all $4310$ are analysed. Stage A ran on one NVIDIA T1200 laptop GPU with 4~GB of
-memory, one run per worker; Stage B was driven through a Kaggle notebook, and no Stage B
-environment file was archived. The Stage B ledger records wall time and a finish timestamp for each
-run but carries no device field, so we do not claim a hardware description for Stage B beyond the
-platform it was driven through. Every run appends one JSON line to a ledger that records wall time, epoch counts and the
+memory, one run per worker; Stage B did not run on one machine. Eleven of the sixteen composite
+moduli ($98$, $100$, $105$, $106$, $108$, $110$, $114$, $117$, $119$, $130$, $134$) and twelve runs
+at $n=125$ ran on the same laptop, and $1378$ runs across five moduli ($121$, $125$, $135$, $138$,
+$143$) finished in a Kaggle notebook whose session archived no environment file. The Stage B ledger
+records wall time and a finish timestamp for each run but carries no device field, so the split is
+read from those finish timestamps rather than from a device field. Every run appends one JSON line to a ledger that records wall time, epoch counts and the
 accuracy trajectory summary, and the analysis reads
 only that ledger. The pre-registration, the ledger, the analysis scripts and the figure sources
 are archived with the paper.
@@ -973,6 +978,14 @@ prime onset-minus-crossover gap we measure
 ($-0.389$ dex) suggest the reproduction is close, but it is not exact, and
 every composite residual inherits that uncertainty.
 
+\emph{Part of the grid ran on a different machine.} The five moduli that finished in the Kaggle
+notebook ($121$, $125$, $135$, $138$, $143$) were trained on hardware and software other than the
+laptop's, and two of them, $121$ and $138$, carry the two largest onset residuals in
+Table~\ref{tab:permodulus} ($+0.547$ and $+0.433$ dex). The platform cannot therefore be excluded as
+a contributor to those two residuals. Those five moduli are being re-run on the single laptop
+machine and we will report the outcome; nothing in this version rests on a re-run that has not
+happened.
+
 \emph{The literature check has one blind spot.} We searched arXiv metadata for composite moduli with grokking (no hits), read the full text of every close candidate, and searched the web in five passes. We could not query a citation graph for \citet{song2026}: the indexing services we tried either rate-limited us or do not index the paper. A citing paper published in the weeks before this writing could therefore have been missed.
 
 \emph{Attribution is underpowered.} Sixteen moduli, four covariates and a four-prime comparison
@@ -996,8 +1009,9 @@ quantitative.
 
 The law locates the crossing. Inverting it through the measured crossings recovers an effective
 information budget of $0.84$ times the prime-calibrated $n^{2}\log_2(n+2)$, from $0.67$ to $1.01$
-across the sixteen moduli, so on these moduli the law over-assigns the budget by about a fifth, and
-on none does it under-assign by more than $1\%$. That survives every variant of the crossing estimator we tried, and the
+across the sixteen moduli; read as the law's own error expressed in bits, as
+Section~\ref{sec:limitations} argues it must be, that is an over-assignment of about a fifth, and on
+none does it under-assign by more than $1\%$. That survives every variant of the crossing estimator we tried, and the
 spread about it is mostly real variation between moduli rather than seed noise. The same inversion
 rules out the reading that would have made composites cheap: a budget that stored only the
 prime-power sub-tables would put the crossing $0.86$ to $2.95$ dex lower, and no modulus is anywhere
