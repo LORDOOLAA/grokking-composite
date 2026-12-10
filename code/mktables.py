@@ -62,23 +62,34 @@ L1 = [r'\begin{table*}[t]', r'\centering',
       r'parameter count). $L(n)$ is the capacity-law prediction and the residual is measured minus '
       r'$L(n)+\delta$, with $\delta_{\rm cross}=+0.180$ and $\delta_{\rm onset}=-0.209$ fixed on the '
       r'Stage A primes. Brackets are 2.5--97.5 percentile intervals from 1{,}000 seed resamples. '
-      r'A modulus holds when $|r|\le\tau=0.176$. The four Stage A primes are listed for reference.}',
-      r'\label{tab:permodulus}', r'\footnotesize', r'\setlength{\tabcolsep}{3.2pt}',
-      r'\begin{tabular}{r l r c r c c r r r l}', r'\toprule',
+      r'A modulus holds when $|r|\le\tau=0.176$. The four Stage A primes are listed for reference. '
+      r'$\Delta$ is onset minus crossover, a difference between the two estimators rather than a delay. '
+      r'$u$ is the percentage of the 1{,}000 seed resamples in which the bootstrap interval was not '
+      r'identified: every such failure is a non-monotone delay sequence, never an onset above the grid, '
+      r'so those intervals are one-sided bounds and their printed widths understate the uncertainty. '
+      r'The $u$ column identifies them. Where the onset is not identified at all the row carries no '
+      r'interval, no $u$ and no $\Delta$, and the call reads n/a.}',
+      r'\label{tab:permodulus}', r'\footnotesize', r'\setlength{\tabcolsep}{2.0pt}',
+      r'\begin{tabular}{r l r c r c c r r r r l}', r'\toprule',
       r'$n$ & factorization & $\omega$ & $z(n)$ & $L(n)$ & $P_{\rm cross}$ [95\% CI] & '
-      r'$P_{\rm onset}$ [95\% CI] & $r_{\rm cross}$ & $r_{\rm onset}$ & delay & call \\',
+      r'$P_{\rm onset}$ [95\% CI] & $r_{\rm cross}$ & $r_{\rm onset}$ & $u$ & $\Delta$ & call \\',
       r'\midrule']
 for n in ns:
     c = C[n]
     cb = 'hold' if abs(c['r_cross']) <= TAU else r'\textbf{break}'
-    ob = ('unidentified' if c['r_onset'] is None else
-          ('hold' if abs(c['r_onset']) <= TAU else r'\textbf{break}'))
-    call = cb + ' / ' + ob
-    L1.append(r'%d & %s & %d & %.4f & %.3f & %.3f %s & %s & %s & %s & %s & %s \\' % (
+    u = None if c['n_onset_boot'] == 0 else round((1000 - c['n_onset_boot']) / 10, 1)
+    if c['onset'] is None:
+        oncol, ron, ucol, dcol, call = 'not identified', '--', '--', '--', cb + ' / n/a'
+    else:
+        oncol = '%.3f %s' % (c['onset'], ci(c['onset_ci']))
+        ron = fmt(c['r_onset'])
+        ucol = '%g' % u
+        dcol = fmt(c['delay'])
+        ob = 'hold' if abs(c['r_onset']) <= TAU else r'\textbf{break}'
+        call = cb + ' / ' + ob
+    L1.append(r'%d & %s & %d & %.4f & %.3f & %.3f %s & %s & %s & %s & %s & %s & %s \\' % (
         n, factor(n), c['omega'], c['z'], c['L'], c['cross'], ci(c['cross_ci']),
-        ('%.3f %s' % (c['onset'], ci(c['onset_ci']))) if c['onset'] is not None else 'not identified',
-        fmt(c['r_cross']), ('--' if c['r_onset'] is None else fmt(c['r_onset'])),
-        ('--' if c['delay'] is None else fmt(c['delay'])), call))
+        oncol, fmt(c['r_cross']), ron, ucol, dcol, call))
 L1 += [r'\midrule']
 for n in sorted(P):
     p = P[n]
@@ -144,7 +155,7 @@ os.makedirs(OUT, exist_ok=True)
 DRAFT1 = ('% Draft cross-check written by code/mktables.py. The paper includes paper/tab/t1.tex,\n'
           '% typeset by hand, which carries two columns this script does not build: the bootstrap\n'
           '% unidentified fraction u and the onset-minus-crossover difference. Nothing inputs this file.')
-for name, lines in (('t1_generated', [DRAFT1] + L1), ('t3', L3)):
+for name, lines in (('t1', L1), ('t1_generated', [DRAFT1] + L1), ('t3', L3)):
     open('%s/%s.tex' % (OUT, name), 'w').write('\n'.join(lines) + '\n')
 
 print('=== checks vs stageB_results.md')

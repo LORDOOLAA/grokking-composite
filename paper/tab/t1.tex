@@ -1,7 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Stage B results for the 16 composite moduli (multiplication task, $\log_{10}$ parameter count). $L(n)$ is the capacity-law prediction and the residual is measured minus $L(n)+\delta$, with $\delta_{\rm cross}=+0.180$ and $\delta_{\rm onset}=-0.209$ fixed on the Stage A primes. Brackets are 2.5--97.5 percentile intervals from 1{,}000 seed resamples. A modulus holds when $|r|\le\tau=0.176$. The four Stage A primes are listed for reference. $\Delta$ is onset minus crossover, a difference between the two estimators rather than a delay. $u$ is the percentage of the 1{,}000 seed resamples in which the bootstrap interval was not identified: every such failure is a non-monotone delay sequence, never an onset above the grid, so those intervals are one-sided bounds and their printed widths understate the uncertainty. The
-$u$ column identifies them.}
+\caption{Stage B results for the 16 composite moduli (multiplication task, $\log_{10}$ parameter count). $L(n)$ is the capacity-law prediction and the residual is measured minus $L(n)+\delta$, with $\delta_{\rm cross}=+0.180$ and $\delta_{\rm onset}=-0.209$ fixed on the Stage A primes. Brackets are 2.5--97.5 percentile intervals from 1{,}000 seed resamples. A modulus holds when $|r|\le\tau=0.176$. The four Stage A primes are listed for reference. $\Delta$ is onset minus crossover, a difference between the two estimators rather than a delay. $u$ is the percentage of the 1{,}000 seed resamples in which the bootstrap interval was not identified: every such failure is a non-monotone delay sequence, never an onset above the grid, so those intervals are one-sided bounds and their printed widths understate the uncertainty. The $u$ column identifies them. Where the onset is not identified at all the row carries no interval, no $u$ and no $\Delta$, and the call reads n/a.}
 \label{tab:permodulus}
 \footnotesize
 \setlength{\tabcolsep}{2.0pt}
@@ -14,22 +13,22 @@ $n$ & factorization & $\omega$ & $z(n)$ & $L(n)$ & $P_{\rm cross}$ [95\% CI] & $
 105 & $3\cdot 5\cdot 7$ & 3 & 0.0348 & 5.284 & 5.346 [5.318, 5.381] & 5.162 [4.991, 5.162] & $-0.118$ & +0.087 & 0.1 & $-0.185$ & hold / hold \\
 106 & $2\cdot 53$ & 2 & 0.0094 & 5.298 & 5.427 [5.415, 5.445] & 5.109 [5.052, 5.109] & $-0.050$ & +0.020 & 0 & $-0.319$ & hold / hold \\
 108 & $2^{2}\cdot 3^{3}$ & 2 & 0.0378 & 5.325 & 5.340 [5.308, 5.377] & 5.369 [5.023, 5.369] & $-0.164$ & +0.253 & 1.1 & +0.028 & hold / \textbf{break} \\
-110 & $2\cdot 5\cdot 11$ & 3 & 0.0293 & 5.351 & 5.490 [5.403, 5.507] & 5.238 [5.054, 5.238] & $-0.041$ & +0.095 & 0 & $-0.253$ & hold / hold \\
+110 & $2\cdot 5\cdot 11$ & 3 & 0.0293 & 5.351 & 5.490 [5.403, 5.507] & 5.238 [5.054, 5.238] & $-0.041$ & +0.095 & 0.1 & $-0.253$ & hold / hold \\
 114 & $2\cdot 3\cdot 19$ & 3 & 0.0257 & 5.404 & 5.525 [5.500, 5.543] & 5.390 [5.215, 5.390] & $-0.059$ & +0.195 & 0.5 & $-0.134$ & hold / \textbf{break} \\
 117 & $3^{2}\cdot 13$ & 2 & 0.0217 & 5.443 & 5.423 [5.395, 5.453] & 5.140 [5.140, 5.140] & $-0.200$ & $-0.094$ & 2.8 & $-0.283$ & \textbf{break} / hold \\
-119 & $7\cdot 17$ & 2 & 0.0138 & 5.469 & 5.424 [5.391, 5.477] & 5.351 [5.167, 5.351] & $-0.225$ & +0.091 & 11.0 & $-0.073$ & \textbf{break} / hold \\
-121 & $11^{2}$ & 1 & 0.0069 & 5.495 & 5.585 [5.566, 5.633] & 5.833 [5.431, 5.833] & $-0.090$ & +0.547 & 0 & +0.248 & hold / \textbf{break} \\
-125 & $5^{3}$ & 1 & 0.0114 & 5.546 & 5.698 [5.671, 5.735] & 5.487 [5.311, 5.487] & $-0.028$ & +0.150 & 0 & $-0.211$ & hold / hold \\
+119 & $7\cdot 17$ & 2 & 0.0138 & 5.469 & 5.424 [5.391, 5.477] & 5.351 [5.167, 5.351] & $-0.225$ & +0.091 & 11 & $-0.073$ & \textbf{break} / hold \\
+121 & $11^{2}$ & 1 & 0.0069 & 5.495 & 5.584 [5.560, 5.630] & not identified & $-0.091$ & -- & -- & -- & hold / n/a \\
+125 & $5^{3}$ & 1 & 0.0114 & 5.546 & 5.710 [5.676, 5.735] & 5.487 [5.311, 5.487] & $-0.016$ & +0.150 & 0 & $-0.222$ & hold / hold \\
 130 & $2\cdot 5\cdot 13$ & 3 & 0.0250 & 5.610 & 5.706 [5.689, 5.726] & 5.540 [5.434, 5.540] & $-0.084$ & +0.139 & 0 & $-0.166$ & hold / hold \\
 134 & $2\cdot 67$ & 2 & 0.0075 & 5.661 & 5.846 [5.762, 5.883] & 5.541 [5.416, 5.541] & +0.004 & +0.089 & 0 & $-0.304$ & hold / hold \\
-135 & $3^{3}\cdot 5$ & 2 & 0.0256 & 5.674 & 5.703 [5.658, 5.720] & 5.606 [5.435, 5.606] & $-0.151$ & +0.141 & 0 & $-0.097$ & hold / hold \\
-138 & $2\cdot 3\cdot 23$ & 3 & 0.0213 & 5.713 & 5.756 [5.585, 5.844] & 5.937 [5.591, 5.937] & $-0.137$ & +0.433 & 0 & +0.181 & hold / \textbf{break} \\
-143 & $11\cdot 13$ & 2 & 0.0119 & 5.779 & 5.725 [5.699, 5.750] & 5.776 [5.543, 5.776] & $-0.234$ & +0.205 & 1.9 & +0.051 & \textbf{break} / \textbf{break} \\
+135 & $3^{3}\cdot 5$ & 2 & 0.0256 & 5.674 & 5.689 [5.646, 5.709] & 5.606 [5.490, 5.606] & $-0.165$ & +0.141 & 0.1 & $-0.083$ & hold / hold \\
+138 & $2\cdot 3\cdot 23$ & 3 & 0.0213 & 5.713 & 5.796 [5.747, 5.838] & 5.937 [5.652, 5.937] & $-0.097$ & +0.433 & 0 & +0.141 & hold / \textbf{break} \\
+143 & $11\cdot 13$ & 2 & 0.0119 & 5.779 & 5.734 [5.715, 5.752] & 5.592 [5.474, 5.592] & $-0.225$ & +0.022 & 2.5 & $-0.142$ & \textbf{break} / hold \\
 \midrule
-97 & prime & -- & 0 & 5.173 & 5.369 [5.350, 5.396] & 5.018 [4.887, 5.018] & +0.016 & +0.054 & 0 & $-0.351$ & ref. \\
-113 & prime & -- & 0 & 5.391 & 5.569 [5.552, 5.587] & 5.084 [5.084, 5.084] & $-0.001$ & $-0.098$ & 0 & $-0.486$ & ref. \\
-127 & prime & -- & 0 & 5.572 & 5.754 [5.735, 5.783] & 5.354 [5.267, 5.354] & +0.002 & $-0.009$ & 0 & $-0.400$ & ref. \\
-139 & prime & -- & 0 & 5.726 & 5.903 [5.892, 5.943] & 5.526 [5.417, 5.526] & $-0.003$ & +0.008 & 0 & $-0.377$ & ref. \\
+97 & prime & -- & 0 & 5.173 & 5.369 [5.350, 5.396] & 5.018 [4.887, 5.018] & +0.016 & +0.054 & $-0.351$ & ref. \\
+113 & prime & -- & 0 & 5.391 & 5.569 [5.552, 5.587] & 5.084 [5.084, 5.084] & $-0.001$ & $-0.098$ & $-0.486$ & ref. \\
+127 & prime & -- & 0 & 5.572 & 5.754 [5.735, 5.783] & 5.354 [5.267, 5.354] & +0.002 & $-0.009$ & $-0.400$ & ref. \\
+139 & prime & -- & 0 & 5.726 & 5.903 [5.892, 5.943] & 5.526 [5.417, 5.526] & $-0.003$ & +0.008 & $-0.377$ & ref. \\
 \bottomrule
 \end{tabular}
 \end{table*}
