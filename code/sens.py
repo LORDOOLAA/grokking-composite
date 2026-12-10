@@ -206,6 +206,13 @@ if ds:
             brk.append(n)
         print('  n=%3d smooth onset %.3f  pred %.3f  r=%+.3f %s' % (
             n, x, CO[n]['L'] + d_smooth, r, 'BREAK' if abs(r) > TAU else 'hold'))
+        _dims = sorted(math.log10(law.params(d, n)) for d in {p[3] for p in seed_rows(n)})
+        print('     off-grid: %s   ci %s   r_first %s   cross %.3f   shift %s' % (
+            'YES' if (x < min(_dims) or x > max(_dims)) else 'no',
+            '[%.3f, %.3f]' % res[n]['ci'] if res[n]['ci'][0] is not None else 'n/a',
+            ('%+.3f' % (res[n]['meas'] - (CO[n]['L'] + DELTA_ONSET))) if res[n]['meas'] is not None else 'n/a',
+            CO[n]['cross'],
+            ('%+.3f' % (x - res[n]['meas'])) if res[n]['meas'] is not None else 'n/a'))
     k = len(vals)
     mean, sd = st.mean(vals), st.stdev(vals)
     se = sd / math.sqrt(k)

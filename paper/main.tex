@@ -48,8 +48,8 @@ of sixteen sit below it. It also excludes a Chinese-remainder budget storing onl
 sub-tables, which would put the crossing $0.86$ to $2.95$ dex lower, at all fourteen moduli where
 they differ.
 
-Nothing else in the law is confirmed. The onset prediction is weaker: twelve of sixteen inside the
-tolerance and all five breaks positive, robust to seed rule and prime baseline, not threshold rule.
+Nothing else in the law is confirmed. The onset prediction is weaker: twelve of fifteen inside the
+tolerance and all three breaks positive, robust to seed rule and prime baseline, not threshold rule.
 
 Two claims in an earlier version do not survive; we withdraw both. The crossing and onset correlate
 ($\rho=+0.861$) only because both estimate the same quantity $L(n)$; with $L(n)$ removed, the
@@ -593,7 +593,7 @@ probability of a positive delay at that width is between $0.7$ and $0.9$, so the
 delay threshold rather than falling back below it. Both unphysical moduli return below their own
 crossover, at $-0.419$ dex for $n=108$ and $-0.257$ for $n=138$ against $+0.028$ and $+0.141$ under
 the first-crossing estimator. And composite residuals average $-0.533$ dex with a standard deviation of $1.584$, which is not a
-like-for-like number, and at $n=143$ the smooth fit returns $-6.46$ dex, so we do not offer it as a
+like-for-like number, and at $n=143$ the smooth fit returns $-6.48$ dex, so we do not offer it as a
 substitute for the pre-registered estimator: on the Stage A grid the fitted crossing falls at or below the narrowest
 measured width for two of the four primes ($4.800$ against a grid that starts at $4.813$ for
 $n=97$, and $4.838$ against $5.025$ for $n=113$), so the smooth offset is extrapolated off the grid
@@ -610,9 +610,9 @@ null, the shares by level of each axis and every number below. Two features of t
 stated before any share is read. First, when a rule leaves a modulus's onset unidentified the grid
 substitutes the top width of that specification's fit window, which is an imputation and not a
 neutral one: the top of the window sits about $0.40$ dex above $L(n)$, so a substituted modulus
-receives a residual near $+0.6$ dex by construction. $2136$ of the $5760$ cells, $37\%$, are
+receives a residual near $+0.6$ dex by construction. $2256$ of the $5760$ cells, $39\%$, are
 substituted, their median residual is $+0.43$ dex against $+0.02$ dex for the measured cells, and
-$147$ of the $165$ specifications that hold do so while substituting at least one modulus; the $72$
+every one of the $168$ specifications that hold does so while substituting at least one modulus; the $72$
 specifications that substitute all sixteen, which is the whole median-threshold level, give $45$
 ($0.62$). Second, the $72$ specifications that identify all sixteen onsets hold in none of them: the share
 is $0$ of $72$, the median residual is $-0.02$ dex over an interquartile range of $-0.12$ to
@@ -813,8 +813,8 @@ where the fitted probability is one half. This is post-hoc in the same sense as 
 same runs and no new compute.
 
 The crossing is far more stable under a change of estimator than the onset is. The smooth crossing
-moves an individual modulus by a median of $0.014$ dex and by at most $0.039$ dex, against a median
-of $0.274$ dex and a maximum of $0.729$ dex for the onset. That asymmetry is the reason the crossing
+moves an individual modulus by a median of $0.012$ dex and by at most $0.039$ dex, against a median
+of $0.265$ dex for the onset, whose maximum of $6.48$ dex is the degenerate fit at $n=143$. That asymmetry is the reason the crossing
 result is the sturdier of the two, and it is why the smoother treatment matters for the onset and
 barely for the crossing.
 
@@ -828,10 +828,12 @@ break do so under every variant: at $n=100$, $117$, $119$ and $143$ the smooth r
 $-0.227$, $-0.199$, $-0.240$ and $-0.241$ dex, beyond $\tau$ by at least $0.02$ and barely moved
 from their pre-registered values of $-0.231$, $-0.200$, $-0.225$ and $-0.234$. The count of moduli
 inside $\tau$ falls from twelve to eleven with the offset held and to ten with it refitted, because
-$n=108$ and $n=135$ land $0.007$ and $0.013$ dex beyond $\tau$; both are within the width of the
+$n=108$ and $n=135$ land $0.007$ and $0.019$ dex beyond $\tau$; both are within the width of the
 estimator noise, which is the other reason the count is not the quantity to report. The rank
-correlation between crossing and onset strengthens from $+0.859$ to $+0.903$ while the OLS slope
-falls from $+1.224$ to $+1.045$, so the excess over one for one is largely an onset-estimator effect.
+correlation between crossing and onset falls from $+0.861$ to $+0.679$ when both are measured with
+the smooth estimator, and the OLS slope falls from $+1.116$ to $-1.065$ with $R^2=0.02$, a slope
+dominated by the degenerate fit at $n=143$, so the excess over one for one is an onset-estimator
+effect and neither statistic is evidence for a one-for-one relation.
 Neither statistic removes $L(n)$, and Section~\ref{sec:partial} shows that partialling it out leaves
 no relation under either version.
 
@@ -842,7 +844,7 @@ The capacity law is doing two jobs at once, and composites separate them. As a p
 \emph{where} the two timescales cross, it survives: the recovered budget is $0.85$ times the
 prime-calibrated value, on fifteen of sixteen moduli the law over-assigns the budget by about a
 fifth and on none does it under-assign by more than $1\%$, and the scatter about that mean is real variation between moduli rather
-than seed noise. As a predictor of \emph{when} grokking starts, it degrades: five breaks, all in the
+than seed noise. As a predictor of \emph{when} grokking starts, it degrades: three breaks, all in the
 same direction, and a wider spread. Its component statements do not match either, which we read as
 inconclusive rather than as a refutation, and its ordering of moduli adds nothing beyond $L(n)$
 itself (Sections~\ref{sec:component} and~\ref{sec:partial}).

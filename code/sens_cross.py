@@ -292,6 +292,26 @@ print('  compression: pre-reg %+.3f   smooth %+.3f' % (
     st.median(cdl_pre) - st.median(pdl_pre), st.median(cdl_s) - st.median(pdl_s)))
 
 print()
+print('=== 9. recovered budget at the smooth crossing (same inversion as code/keff.py)')
+import keff as _kf
+kb, kpre = [], []
+for n in MOD:
+    if res[n]['s'] is not None:
+        kb.append(_kf.k_eff(n, res[n]['s'] - D_SM) / _kf.k_law(n))
+    kpre.append(_kf.k_eff(n, res[n]['pre'] - DELTA_CROSS) / _kf.k_law(n))
+print('  K_eff/K pre-registered: n=%d mean %.3f range %.2f to %.2f' % (
+    len(kpre), st.mean(kpre), min(kpre), max(kpre)))
+print('  K_eff/K smooth       : n=%d mean %.3f range %.2f to %.2f' % (
+    len(kb), st.mean(kb), min(kb), max(kb)))
+print('  smooth onset offset on the primes: %+.3f' % st.median(
+    [pon[n] - PR[n]['L'] for n in PRIMES if pon[n]]))
+print('  median r_onset - r_cross: pre-reg %+.3f   smooth %+.3f' % (
+    st.median([res[n]['meas_onset'] - (res[n]['L'] + DELTA_ONSET)
+               - res[n]['r_pre'] for n in MOD if res[n]['meas_onset'] is not None]),
+    st.median([res[n]['onset'] - (res[n]['L'] + st.median([pon[m] - PR[m]['L'] for m in PRIMES if pon[m]]))
+               - res[n]['r_s'] for n in MOD if res[n]['onset'] is not None and res[n]['r_s'] is not None])))
+
+print()
 print('=== 8. estimator disagreement per modulus')
 dc = [abs(res[n]['s'] - res[n]['pre']) for n in MOD if res[n]['s'] and res[n]['pre']]
 don = [abs(res[n]['onset'] - CO[n]['onset']) for n in MOD if res[n]['onset'] and CO[n]['onset']]

@@ -64,6 +64,25 @@ ID  = [i for i in ALL if specs[i]['nimp'] == 0]
 full, est_f, raw_f, hold_f, dex_f = analyse(ALL)
 ident, est_i, raw_i, hold_i, dex_i = analyse(ID)
 
+# --- substitution counts quoted in the specification-curve paragraph of Section 4.6 ---
+_ncell = int(MASK.size)
+_nsub = int(MASK.sum())
+_per = MASK.sum(1)
+_nhold = int(hold_f.sum())
+_nhold_sub = int((hold_f & (_per > 0)).sum())
+_nallsub = int((_per == MASK.shape[1]).sum())
+_nallsub_hold = int((hold_f & (_per == MASK.shape[1])).sum())
+print('\n=== substitution counts (quoted in the text)')
+print('cells: %d of %d substituted (%.0f%%)' % (_nsub, _ncell, 100.0 * _nsub / _ncell))
+print('median residual: %+.3f dex substituted, %+.3f dex measured'
+      % (float(np.median(R[MASK])), float(np.median(R[~MASK]))))
+print('holds: %d of %d specifications; of those substituting at least one modulus: %d of %d'
+      % (_nhold, len(hold_f), _nhold_sub, int((_per > 0).sum())))
+print('substituting all sixteen: %d; of those hold %d (%.2f)'
+      % (_nallsub, _nallsub_hold, (float(hold_f[_per == MASK.shape[1]].mean()) if _nallsub else float('nan'))))
+print('no substitution (identified only): %d; of those hold %d'
+      % (int((_per == 0).sum()), int((hold_f & (_per == 0)).sum())))
+
 print(json.dumps(dict(all_360=full, identified_only=ident), indent=1))
 
 # per-level table, both populations
