@@ -122,7 +122,8 @@ for n in MOD:
     f0 = np.mean(bydim[Lm]) if bydim.get(Lm) else float('nan')
     f1 = np.mean(bydim[up[0]]) if up else float('nan')
     lo, hi = ols_onset_boot(pts)
-    res[n] = dict(meas=meas, logit=xs, lin=lin, ci=(lo, hi), cross=cross, f0=f0, f1=f1)
+    res[n] = dict(meas=meas, logit=xs, lin=lin, ci=(lo, hi), cross=cross, f0=f0, f1=f1,
+                   slope=float(w[1]) if xs is not None else None)
     print('%3d  %-6s   %s  %s  %.3f   %-10s  %.1f            %.1f              %s' % (
         n, ('%.3f' % meas) if meas is not None else 'n/a',
         ('%.3f' % xs) if xs else '  --  ',
@@ -223,3 +224,51 @@ if ds:
 json.dump({str(k): {kk: (vv if not isinstance(vv, tuple) else list(vv)) for kk, vv in v.items()}
            for k, v in res.items()}, open(os.path.join(WORK, 'sens.json'), 'w'), indent=1)
 print('\nwrote', os.path.join(WORK,'sens.json'))
+
+
+# --- write paper/tab/t4.tex (Table 7): onset under the two estimators, per modulus ---
+if ds:
+    _rows, _dag = [], []
+    for n in MOD:
+        x, meas = res[n]['logit'], res[n]['meas']
+        _dims = sorted(math.log10(law.params(d, n)) for d in {p[3] for p in seed_rows(n)})
+        off = x is not None and (x < min(_dims) or x > max(_dims))
+        deg = x is not None and (x < min(_dims) - 0.5 or x > max(_dims) + 0.5)
+        if off:
+            _dag.append(n)
+        if deg:
+            on_s, ci_s = 'degenerate', ''
+        else:
+            on_s = '%.3f' % x
+            ci_s = ' [%.3f, %.3f]' % res[n]['ci']
+        shift = ('%+.3f' % (x - meas)) if (x is not None and meas is not None) else '--'
+        rf = ('%+.3f' % (meas - (CO[n]['L'] + DELTA_ONSET))) if meas is not None else '--'
+        rs = ('%+.3f' % (x - (CO[n]['L'] + d_smooth))) if x is not None else '--'
+        call = ('\\textbf{break}' if abs(x - (CO[n]['L'] + d_smooth)) > TAU else 'hold') if x is not None else '--'
+        _rows.append('%s & %s & %s%s & %s & %s & %s & %s \\\\' % (
+            ('%d$^{\\dagger}$' % n) if off else '$%d$' % n,
+            'not identified' if meas is None else '%.3f' % meas,
+            on_s, ci_s, shift, rf, rs, call))
+    _cap = ('\\caption{\\textbf{Post-hoc sensitivity check, not the pre-registered analysis.} '
+            'Onset under the pre-registered first-crossing estimator and under a smooth estimator, '
+            'which is the width where a logistic fit, with the ridge penalty at zero, to the per-seed '
+            'positive-delay indicator crosses probability $0.5$. Brackets are $95\\%%$ bootstrap '
+            'intervals over seeds. $r_{\\rm first}$ uses the pre-registered offset '
+            '$\\delta_{\\rm onset}=%+.3f$; $r_{\\rm smooth}$ uses the offset fitted on the primes '
+            'under the same smooth estimator, $\\delta=%+.3f$, which is itself extrapolated (see '
+            'text). At $n=121$ the first-crossing onset is not identified and the row carries no '
+            'onset, no shift and no first-crossing residual. The smooth estimate is extrapolated off '
+            'the measured width grid at %d moduli, marked $\\dagger$ (%s): those onsets are not '
+            'identified on-grid under this rule, and their numbers are printed for completeness, '
+            'not as on-grid measurements. At $n=143$ the fitted probability does not reach one half '
+            'anywhere inside the grid, so the smooth onset, its interval and the shift and residual '
+            'built on it are degenerate; they are printed for completeness only. Nothing in this '
+            'table replaces the pre-registered verdicts of Table~\\ref{tab:permodulus}.}'
+            % (DELTA_ONSET, d_smooth, len(_dag), ', '.join('$%d$' % n for n in _dag)))
+    _tex = ('\\begin{table}[h!]\n\\centering\n' + _cap + '\n\\label{tab:sensitivity}\n'
+            '\\footnotesize\n\\setlength{\\tabcolsep}{4pt}\n\\begin{tabular}{rcccccc}\n\\toprule\n'
+            '$n$ & onset, first crossing & onset, smooth [95\\% CI] & shift & $r_{\\rm first}$ & '
+            '$r_{\\rm smooth}$ & call, smooth \\\\\n\\midrule\n'
+            + '\n'.join(_rows) + '\n\\bottomrule\n\\end{tabular}\n\\end{table}\n')
+    open(os.path.join(ROOT, 'paper', 'tab', 't4.tex'), 'w').write(_tex)
+    print('\nwrote paper/tab/t4.tex (%d rows, %d extrapolated)' % (len(_rows), len(_dag)))

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.16)  11 DEC 2026 01:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.16)  11 DEC 2026 01:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -299,24 +299,21 @@ Package pdftex.def Info: fig/f4_delay.pdf  used on input line 744.
 <fig/speccurve.png, id=222, 553.22685pt x 512.03294pt>
 File: fig/speccurve.png Graphic file (type png)
 <use fig/speccurve.png>
-Package pdftex.def Info: fig/speccurve.png  used on input line 1228.
+Package pdftex.def Info: fig/speccurve.png  used on input line 1230.
 (pdftex.def)             Requested size: 460.935pt x 426.61232pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[25 <./fig/speccurve.png>] [26] (./main.aux) ) 
+[25] [26 <./fig/speccurve.png>] (./main.aux) ) 
 Here is how much of TeX's memory you used:
  3822 strings out of 480247
  56103 string characters out of 5896150
- 383782 words of memory out of 5000000
+ 384782 words of memory out of 5000000
  21689 multiletter control sequences out of 15000+600000
  500155 words of font info for 95 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 55i,11n,62p,1498b,292s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 55i,11n,62p,1576b,292s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texlive/texmf-dist/fo
 nts/enc/dvips/base/8r.enc}</usr/share/texlive/texmf-dist/fonts/type1/public/ams
 fonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
@@ -338,7 +335,7 @@ re/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/te
 xmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/
 type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times
 /utmri8a.pfb>
-Output written on main.pdf (26 pages, 575283 bytes).
+Output written on main.pdf (26 pages, 575801 bytes).
 PDF statistics:
  321 PDF objects out of 1000 (max. 8388607)
  169 compressed objects within 2 object streams

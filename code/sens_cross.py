@@ -317,3 +317,63 @@ dc = [abs(res[n]['s'] - res[n]['pre']) for n in MOD if res[n]['s'] and res[n]['p
 don = [abs(res[n]['onset'] - CO[n]['onset']) for n in MOD if res[n]['onset'] and CO[n]['onset']]
 print('  crossing: median |delta| %.3f  max %.3f' % (st.median(dc), max(dc)))
 print('  onset:    median |delta| %.3f  max %.3f' % (st.median(don), max(don)))
+
+
+# --- write paper/tab/t5.tex (Table 6): the crossover estimator comparison ---
+def _fit(xk, yk):
+    P = [(res[n][xk], res[n][yk]) for n in MOD
+         if res[n][xk] is not None and res[n][yk] is not None]
+    a = np.array([p[0] for p in P]); b = np.array([p[1] for p in P])
+    rho, _ = spearman(a.tolist(), b.tolist())
+    A = np.column_stack([np.ones_like(a), a])
+    beta, *_ = np.linalg.lstsq(A, b, rcond=None)
+    return rho, beta[1]
+
+
+_vpre = [res[n]['r_pre'] for n in MOD if res[n]['r_pre'] is not None]
+_vs = [res[n]['r_s'] for n in MOD if res[n]['r_s'] is not None]
+_hold_pre = sum(1 for v in _vpre if abs(v) <= TAU)
+_hold_s = sum(1 for v in _vs if abs(v) <= TAU)
+_rho_pre, _sl_pre = _fit('pre', 'meas_onset')
+_rho_s, _sl_s = _fit('s', 'onset')
+_dons_s = st.median([pon[n] - PR[n]['L'] for n in PRIMES if pon[n]])
+_r7_pre = st.median([res[n]['meas_onset'] - (res[n]['L'] + DELTA_ONSET) - res[n]['r_pre']
+                     for n in MOD if res[n]['meas_onset'] is not None])
+_r7_s = st.median([res[n]['onset'] - (res[n]['L'] + _dons_s) - res[n]['r_s']
+                   for n in MOD if res[n]['onset'] is not None and res[n]['r_s'] is not None])
+_vfix = [res[n]['r_sfix'] for n in MOD if res[n]['r_sfix'] is not None]
+_hold_fix = sum(1 for v in _vfix if abs(v) <= TAU)
+_dpre = st.median([PR[n]['onset'] - PR[n]['cross'] for n in PRIMES])
+_f = lambda v: '$%+.3f$' % v
+_t5 = ('\\begin{table}[h!]\n\\centering\n'
+ '\\caption{\\textbf{Post-hoc sensitivity check for the crossover estimator, not the pre-registered\n'
+ 'analysis.} The smooth crossing is the width where a logistic fit, with the ridge penalty at zero, to the per-seed\n'
+ 'indicator $\\log_{10}T_{\\rm mem}>\\log_{10}T_{\\rm gen}$ crosses probability $0.5$. The smooth\n'
+ 'residual is quoted against the prime offset refitted under the same smooth estimator\n'
+ '($\\delta=%.3f$); with the pre-registered $\\delta=%.3f$ held fixed it is %s dex, with $%d$\n'
+ 'of $16$ moduli inside $\\tau$. The recovered budget solves the crossing condition of\n'
+ 'Eqs.~\\eqref{eq:tgen} and~\\eqref{eq:tmem} for $K$ at the smooth crossing, and the rank correlation, the slope and the onset-minus-crossover difference\n'
+ 'are computed with the same estimator on both axes. The smooth column is a single computation at\n'
+ 'the smooth crossing with no bootstrap over seeds, so it carries no interval. The last row is a diagnostic of the two offsets rather than a duration\n'
+ '(Section~\\ref{sec:partial}): by Eq.~\\eqref{eq:identity} it is the empirical difference of the two\n'
+ 'residuals plus the prime offset of $%+.3f$.} Nothing here replaces the pre-registered verdicts of\n'
+ 'Table~\\ref{tab:permodulus}.\n'
+ '\\label{tab:crosssens}\n'
+ '\\footnotesize\n\\setlength{\\tabcolsep}{6pt}\n\\begin{tabular}{lcc}\n\\toprule\n'
+ ' & pre-registered & smooth (post-hoc) \\\\\n\\midrule\n'
+ 'mean crossover residual (dex) & %s & %s \\\\\n'
+ 'recovered budget $K_{\\rm eff}/K$, mean & $%.2f$ & $%.2f$ \\\\\n'
+ 'recovered budget $K_{\\rm eff}/K$, range & $%.2f$ to $%.2f$ & $%.2f$ to $%.2f$ \\\\\n'
+ 'moduli inside $\\tau=%.3f$ & $%d/16$ & $%d/16$ \\\\\n'
+ 'Spearman $\\rho$ (crossing, onset) & %s & %s \\\\\n'
+ 'OLS slope, onset on crossing & %s & %s \\\\\n'
+ 'onset $-$ crossover, composite minus prime (dex) & %s & %s \\\\\n'
+ '\\bottomrule\n\\end{tabular}\n\\end{table}\n'
+ % (D_SM, DELTA_CROSS, _f(st.mean(_vfix)), _hold_fix, _dpre,
+    _f(st.mean(_vpre)), _f(st.mean(_vs)),
+    st.mean(kpre), st.mean(kb),
+    min(kpre), max(kpre), min(kb), max(kb),
+    TAU, _hold_pre, _hold_s,
+    _f(_rho_pre), _f(_rho_s), _f(_sl_pre), _f(_sl_s), _f(_r7_pre), _f(_r7_s)))
+open(os.path.join(ROOT, 'paper', 'tab', 't5.tex'), 'w').write(_t5)
+print('\nwrote paper/tab/t5.tex')
