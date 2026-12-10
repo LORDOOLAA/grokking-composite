@@ -42,7 +42,8 @@ composite run, and fixed tolerance and attribution rules.
 
 The crossing transfers, a measurement not a count of moduli inside a tolerance. Inverting the law
 through all sixteen crossings gives an effective information budget of $0.67$ to $1.01$ times the
-prime-calibrated value, mean $0.84$ (SD $0.10$): the law over-assigns by about a fifth, and fifteen
+prime-calibrated value, mean $0.84$ (SD $0.10$): read as the law's own error expressed in bits, as
+Section~\ref{sec:limitations} argues it must be, that is an over-assignment of about a fifth, and fifteen
 of sixteen sit below it. It also excludes a Chinese-remainder budget storing only prime-power
 sub-tables, which would put the crossing $0.86$ to $2.95$ dex lower, at all fourteen moduli where
 they differ.
@@ -126,12 +127,17 @@ where the measurement is fragile, and Section~\ref{sec:conclusion} closes.
 \citet{power2022} introduced grokking on small algorithmic tasks. For modular addition the
 learned solution is a Fourier circuit, and progress measures built on that circuit predict the
 transition before validation accuracy moves \citep{nanda2023}. \citet{chughtai2023} generalise
-the circuit account to group composition through a representation-theoretic construction. On modular addition there is also a theory of why the transition happens at all: \citet{mohamadi2024}
+the circuit account to group composition through a representation-theoretic construction. Two
+accounts of the delay do not turn on the circuit: it sits at a boundary between phases of
+representation learning \citep{liu2022}, or in a competition between a memorising solution and a
+more efficient generalising one that is learned more slowly \citep{varma2023}. On modular addition there is also a theory of why the transition happens at all: \citet{mohamadi2024}
 show that in the kernel regime no permutation-equivariant model generalizes unless it sees a constant
 fraction of all $p$ points, and that two-layer quadratic networks which escape the kernel regime generalize
-from far fewer, which makes grokking the transition from lazy to rich behaviour. Their bounds are stated for
+from far fewer, which makes grokking the transition from lazy to rich behaviour \citep{kumar2024}. The bounds are stated for
 any modulus $p\ge2$, though their experiments use prime $p$, and they predict no onset time as a
-function of model size. These accounts explain what the network computes, or why it transitions at all;
+function of model size. \citet{lyu2024} prove that a dichotomy between early and late implicit
+biases is by itself enough to induce grokking, and \citet{gromov2023} obtains the transition
+analytically in a solvable model of modular arithmetic. These accounts explain what the network computes, or why it transitions at all;
 none predicts the parameter count at which the transition happens, which is the question we test.
 
 \paragraph{Composite moduli.}
@@ -283,13 +289,17 @@ the worst deviation came in at $0.131$ dex, a figure that comes from the Gate 1 
 \subsection{Estimators}
 
 \emph{Crossing.} For each width the cell mean of $\log_{10}T_{\rm gen}$ and the mean of
-$\log_{10}T_{\rm mem}$ are formed over the ten seeds, censored random-label runs excluded. The
+$\log_{10}T_{\rm mem}$ are formed over the ten seeds, censored random-label runs excluded. Both
+timescales are threshold crossings on the recorded per-epoch accuracy trace: $T_{\rm gen}$ is the
+first epoch at which validation accuracy reaches $0.99$ and $T_{\rm mem}$ the first epoch at which
+training accuracy reaches $0.99$ on the random-label task, read every epoch with no hold window, so
+a run stops at the epoch its threshold is met. The
 crossing $\hat L_{\rm cross}$ is the first width at which the generalisation mean falls below the
 memorisation mean, linearly interpolated in $\log_{10}P$ between that width and the one below it.
 
 \emph{Onset.} The per-seed delay at a width is the number of epochs between the epoch at which
 training accuracy first reaches $0.99$ and the epoch at which validation accuracy first reaches
-$0.98$, both held for a short window. The onset $\hat L_{\rm onset}$ is the first width at which
+$0.98$. The onset $\hat L_{\rm onset}$ is the first width at which
 every seed has a positive delay and every smaller width contains at least one seed with a zero
 delay. This is a first-crossing estimator on a grid, and its resolution is the width spacing,
 about $0.052$ dex near the onset in Stage B (median step at the onset cell, range $0.030$ to
@@ -370,9 +380,10 @@ spread of $0.019$ dex, which is to say at $+0.016$, $-0.001$, $+0.002$, $-0.003$
 $L(n)+\delta_{\rm cross}$: the level is zero by construction, because $\delta_{\rm cross}$ is the
 median of those same four residuals. The measured onset sits at $+0.054$, $-0.098$, $-0.009$,
 $+0.008$ dex from $L(n)+\delta_{\rm onset}$. The offset between onset and crossing on primes is $-0.351$, $-0.486$, $-0.400$, $-0.377$ dex, median $-0.389$. The source reports a much smaller gap for division ($-0.170$, which we could verify
-in the deposited text); its multiplication figure sits in an appendix we could not re-retrieve, so we
-compare against our own prime runs instead of importing either number. That difference is why the
-offsets are measured rather than imported.
+in the deposited text) and, for multiplication on primes, $-0.394$, a figure that was available when
+the pre-registration was written and is recorded there (\texttt{prereg/baseline.md}, Section~5). Our
+own prime median, $-0.389$, agrees with it to $0.005$ dex, and the gap still differs between the two
+operations, which is why the offsets are measured rather than imported.
 
 \subsection{The crossing: an effective information budget}
 \label{sec:budget}
@@ -423,8 +434,14 @@ K_{\rm eff}/K \;=\; 0.67 \text{ to } 1.01, \qquad \text{mean } 0.84,\ \ \text{SD
 Fifteen of the sixteen sit below one and the sixteenth, $n=134$, at $1.01$. The law assigns
 $K=\frac12 n^{2}\log_2(n+2)$ bits; the composites behave as though they needed about a sixth fewer,
 and the residual scatter of $0.079$ dex is the scatter of this ratio rather than a separate
-quantity. The sign of the deviation is supported by the design without any assumption about how the
-moduli were drawn: fifteen of sixteen residuals are negative, a one-sided sign test at $p=0.0003$.
+quantity. Fifteen of the sixteen residuals are negative, a one-sided sign test at $p=0.0003$. That
+test is post-hoc, it is not one of the five pre-registered rules, and it does assume that the
+sixteen signs are exchangeable, which they need not be: every residual is measured against one
+estimated offset, so a common shift moves all sixteen together. We therefore rest the inference on
+the offset's own uncertainty rather than on the sign count: the four prime crossings that fix it
+carry $95\%$ bootstrap intervals $0.017$ to $0.025$ dex wide (Table~\ref{tab:permodulus}), against
+a mean residual of $-0.115$ dex, so the level of the composite residuals is not an artefact of how
+the offset was estimated.
 
 The inversion earns its place by what it excludes. If a network on a composite modulus exploited the
 factorisation and stored only the prime-power sub-tables, the budget would be
@@ -453,9 +470,10 @@ experiment; the factored reading is tested and rejected.
 
 Figure~\ref{fig:againstlaw} shows the same thing as a scatter against the prediction. The
 composite points fall below the prime band on average, and four moduli ($100$, $117$, $119$,
-$143$) fall outside the band. Those four span the range of $\omega$ and of square-freeness: the
+$143$) fall outside the band. Those four span square-freeness at fixed $\omega=2$: the
 modulus $143=11\cdot13$ is square-free with $\omega=2$, $100=2^2\cdot5^2$ is not square-free with
-$\omega=2$, $119=7\cdot17$ is square-free with $\omega=2$, and $117=3^2\cdot13$ is not. No structural label separates them from the moduli that hold.
+$\omega=2$, $119=7\cdot17$ is square-free with $\omega=2$, and $117=3^2\cdot13$ is not. All four
+carry $\omega=2$, so between them they vary only the square-free indicator. No structural label separates them from the moduli that hold.
 
 \input{tab/t6_component.tex}
 
@@ -464,7 +482,8 @@ $\omega=2$, $119=7\cdot17$ is square-free with $\omega=2$, and $117=3^2\cdot13$ 
 \includegraphics[width=\textwidth]{fig/f2_against_law.pdf}
 \caption{Measured crossing and measured onset against the capacity-law prediction. Abscissa is
 $L(n)$, ordinate the measured quantity in $\log_{10}$ parameter count; the solid line is
-$y=x$, the grey band is $\pm\tau=0.176$ dex around the prime-calibrated prediction, and error
+the prime-calibrated prediction $y=x+\delta$, with $\delta_{\rm cross}=+0.180$ on the left and
+$\delta_{\rm onset}=-0.209$ on the right, the grey band is $\pm\tau=0.176$ dex around it, and error
 bars are $95\%$ bootstrap intervals over ten seeds. Left, the crossing, which sits close to the
 prediction for most moduli and slightly below it on average. Right, the onset, which sits above
 the prediction for most composites.}
@@ -645,9 +664,14 @@ held-out prediction has the sign of the measured residual at fifteen of sixteen 
 being $n=134$, the one modulus above one. With a constant predictor that agreement is the sign
 test of Section~\ref{sec:budget} again, so the split test adds the size of the held-out error rather
 than a new inference: the median absolute error is $0.093$ in units of the budget ratio, which is a
-median relative error of $0.110$ against the predicted value. That held-out error is $1.03$ times the observed
-spread of the sixteen, so predicting one modulus from the others is no better than knowing the
-distribution, and a $95\%$ prediction interval for a new modulus of this kind is $0.62$ to $1.07$,
+median relative error of $0.110$ against the predicted value. That held-out error is
+$\sqrt{16/15}=1.0328$ times the observed
+spread of the sixteen, which is an algebraic identity rather than a finding: a leave-one-out
+constant predictor returns exactly $\sqrt{n/(n-1)}$ times the sample standard deviation, at
+$n=16$. So predicting one modulus from the others is no better than knowing the
+distribution, and a $95\%$ prediction interval for a new modulus of this kind, read as a
+normal-sampling description of the sixteen rather than as a sampling statement about a population,
+is $0.62$ to $1.07$,
 which contains one. Ten arithmetic covariates of $n$ were then tested the same way, each as a
 held-out predictor. None improves the held-out error at conventional significance: the best is the
 largest prime power over $n$, at $0.0756$ dex against $0.0818$ ($p=0.07$ over $4{,}000$ permutations),
@@ -683,7 +707,9 @@ against the same $L(n)$, so
 \end{equation}
 The composite median of $-0.171$ dex is $0.218$ plus the prime offset of $-0.389$: $0.218$ is the
 measured median of $r_{\rm onset}-r_{\rm cross}$ on the composites, and $-0.389$ is
-$\delta_{\rm onset}-\delta_{\rm cross}$, which is also the prime median by construction. The first
+$\delta_{\rm onset}-\delta_{\rm cross}$, which coincides with the median of the four per-prime gaps,
+$-0.3887$, to about $0.001$ dex. Medians are not additive, so that agreement is a coincidence and
+not a construction. The first
 draft read the $-0.171$ as a compression of $+0.218$ dex, which treats the empirical term as a
 duration and the offset as if it were part of the effect. Reading it as a delay requires both ends to be measured with
 the same threshold, and the two pre-registered estimators do not do that: the onset compares
@@ -719,8 +745,10 @@ Once $L(n)$ is removed the two estimators carry no shared information.}
 The sixteen residuals have a mean of $-0.115$ dex and a standard deviation of $0.079$. The standard
 error of that mean, $0.020$, is the precision with which we know the mean of these sixteen numbers
 and is not a test of anything, because the moduli are a chosen grid and not a sample from a
-population. The inference we do make is the sign, fifteen of sixteen negative at $p=0.0003$, which
-needs no assumption about how the moduli were drawn. The spread itself can be decomposed, because
+population. The inference we do make is the level, fifteen of sixteen residuals negative, a
+one-sided sign test at $p=0.0003$ that we report as post-hoc (Section~\ref{sec:budget}) and that
+assumes exchangeable signs, which one offset shared by all sixteen does not guarantee. The spread
+itself can be decomposed, because
 the per-seed data allow it.
 
 Every seed carries its own matched task and random-label run at every width, so the crossover
@@ -735,13 +763,14 @@ credit the ten-seed average and treats a modulus estimate as no better than a si
 between-modulus figure falls to $0.054$ dex and the share to $46\%$; that is the conservative bound,
 and the conclusion does not depend on which of the two is used.
 
-Either way, the comparison with the four primes is not what it appears to be. Their residuals are
-$+0.016$, $-0.001$, $+0.002$ and $-0.003$ dex, a sample standard deviation of $0.009$, against a
-population standard deviation of $0.0766$ ($0.054$ on the conservative reading) and an expected
-sample standard deviation for four draws of $0.071$ ($0.049$). Four draws from a population with
-that spread land at $0.009$ or below with probability $0.002$, or $0.006$ on the conservative
-reading. The primes are not a homogeneous reference against which the composites scatter; they are
-an unusually tight quartet. That is why we report no variance ratio and no $F$ test: the ratio of
+Either way, the four primes cannot be used as a variance reference. Their residuals are
+$+0.016$, $-0.001$, $+0.002$ and $-0.003$ dex, a sample standard deviation of $0.009$. The null
+that number should be judged against is seed noise, not the between-modulus spread of the
+composites, which is the quantity in dispute: the per-seed crossing varies by $0.040$ dex on the
+primes, so a ten-seed mean carries a sampling standard deviation of $0.013$, four draws from it
+have an expected sample standard deviation of $0.012$, and a value of $0.009$ or below arises with
+probability $0.30$. On that null the quartet is unremarkable, and the primes are consistent with
+the homogeneous reference we use them as. That is why we report no variance ratio and no $F$ test: the ratio of
 $9.0$ and the $F(15,3)=80$ of an earlier version are properties of those four numbers, and the $F$
 distribution assumes two random samples from a common population, which a chosen grid of moduli is
 not.
@@ -828,7 +857,8 @@ remaining candidate is the internal structure of the computation: \citet{chen202
 that composite multiplication localises to algebraic strata with reused atomic frequencies, and
 a stratified solution may simply need more width before every stratum is resolved. That reading
 is an inference from our data plus their mechanism, not a result of ours; we did not measure
-circuits, and the design cannot separate a stratified solution from any other reason for a late onset. What
+circuits, and the design cannot separate a stratified solution from any other reason for a late onset
+\citep[e.g.,][]{zhong2023}. What
 would test it is a study of moduli chosen for their position on the residual range rather than for the
 top of it, $121$ and $138$ at the top, $100$ and $117$ at the bottom, $105$ and $119$ in the middle,
 since the two largest residuals are also the two whose sign flips under a median criterion
@@ -878,6 +908,8 @@ prime evidence cannot rule this out, since $\delta_{\rm cross}$ is the median of
 construction and absorbs whatever common error the primes share. We read the result as the law
 locating the crossing for these moduli while both of its component statements are wrong, and that a
 design which estimates the slopes the way the source did, varying $n$ and $P$ together, is what would
+separate a right law from two wrong laws that cross in the right place. Stated plainly: the crossing
+result survives while both component laws are wrong on both sets of moduli, and this design cannot
 separate a right law from two wrong laws that cross in the right place.
 
 The sensitivity check narrows what we can say about the onset, and it is worth being explicit
@@ -930,7 +962,8 @@ estimator is of similar size on both sides of the comparison. Onsets should be r
 fixed recipe, up to a $5000$-epoch cap and a few hundred thousand parameters. The source law was
 fitted on the same family, which is what makes the test meaningful, but the result says nothing
 about deeper models, wider attention, other sequence lengths, or other regularisation settings. \citet{kataria2026} shows that
-onset time depends strongly on weight decay and data fraction; we hold both fixed, so our
+onset time depends strongly on weight decay and data fraction, the dependence \citet{liu2023} trace
+to the weight norm; we hold both fixed, so our
 comparison across moduli is not confounded by them but also does not explore them.
 
 \emph{This is a recipe-level reproduction.} The authors' run databases are not public, so the
@@ -1211,8 +1244,8 @@ aggregation & ncov & 90 & 0.00 & 24 & 0.00 \\
 \caption{Mean composite onset residual in dex for the moduli a cell identifies and for the moduli it
 substitutes, in every partially substituted cell, with the pre-registered prime offset. The
 substituted moduli carry the higher mean in all eight, and the ordering is the same in all eight under
-the re-estimated offset. Each row stands for three specifications, one per seed rule, which share the
-same residuals.}
+the re-estimated offset. Each row stands for twenty-four specifications, the three seed rules crossed
+with the two prime baselines and the four aggregations, which share the same residuals.}
 \label{tab:cellmeans}
 \begin{tabular}{llrrr}
 \toprule
