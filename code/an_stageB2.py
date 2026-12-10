@@ -16,7 +16,7 @@ sys.path.insert(0, HERE)
 from an_stageB import (load, mean, cell_stats, crossing, onset, onset_lenient, build,
                        spearman, ols, perm_p, Z, OMEGA, OMEGA_CAP, SQFREE, DELTA_CROSS, DELTA_ONSET, TAU)
 
-recs = load(os.path.join(DATA, 'ledger_stageB.jsonl'))
+recs = load(os.path.join(DATA, 'ledger_stageD.jsonl'))
 ns = sorted({r['n'] for r in recs if r['op'] == '*'})
 groups = {'squarefree omega3': [105, 110, 114, 130, 138],
           'non-square-free': [98, 100, 108, 117, 121, 125, 135],

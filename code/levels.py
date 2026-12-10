@@ -8,7 +8,7 @@ widths (the same interpolation the crossing estimator uses), and each is
 compared with its own law evaluated at the same parameter count.  The six
 numbers quoted in that paragraph are printed below.
 
-Reads only data/ledger_stageA.jsonl, data/ledger_stageB.jsonl, work/figdata.json
+Reads only data/ledger_stageA.jsonl, data/ledger_stageD.jsonl, work/figdata.json
 and pipeline/law.py.  No new runs.
 """
 import json
@@ -51,7 +51,7 @@ def law_mem(n, lp):
 
 def main():
     a = analyze.load('data/ledger_stageA.jsonl')
-    b = analyze.load('data/ledger_stageB.jsonl')
+    b = analyze.load('data/ledger_stageD.jsonl')
     fig = {int(k): v for k, v in json.load(open('work/figdata.json'))['composites'].items()}
 
     gen, mem, res, lcs = [], [], [], []

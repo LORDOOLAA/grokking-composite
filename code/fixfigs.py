@@ -67,7 +67,7 @@ def f4():
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.1), constrained_layout=True)
     pn, cn = sorted(P), sorted(C)
     pdel = [P[n]['delay'] for n in pn]
-    cdel = [C[n]['delay'] for n in cn]
+    cdel = [C[n]['delay'] for n in cn if C[n]['delay'] is not None]
     mp, mc = float(np.median(pdel)), float(np.median(cdel))
 
     ax = axes[0]
@@ -78,7 +78,8 @@ def f4():
         if not src:
             continue
         sx = STYLE[g]
-        ax.plot([v['n'] for v in src.values()], [v['delay'] for v in src.values()],
+        pts = [v for v in src.values() if v.get('delay') is not None]
+        ax.plot([v['n'] for v in pts], [v['delay'] for v in pts],
                 sx['marker'], color=sx['color'], ms=sx['ms'], ls='none', zorder=3)
     ax.text(94.5, mp - 0.015, 'primes  $%+.3f$' % mp, fontsize=6.2, ha='left', va='top')
     ax.text(94.5, mc + 0.015, 'composites  $%+.3f$' % mc, fontsize=6.2, ha='left', va='bottom')
@@ -90,6 +91,7 @@ def f4():
     ax.set_title('(a) onset minus crossover', fontsize=7.4, loc='left')
 
     ax = axes[1]
+    cn = [n for n in cn if C[n]['r_onset'] is not None]
     xr = np.array([C[n]['r_cross'] for n in cn])
     yr = np.array([C[n]['r_onset'] for n in cn])
     lim = 0.3

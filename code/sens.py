@@ -19,7 +19,7 @@ import numpy as np
 sys.path.insert(0, HERE)
 import law
 
-LEDGER = os.path.join(DATA, 'ledger_stageB.jsonl')
+LEDGER = os.path.join(DATA, 'ledger_stageD.jsonl')
 DELTA_ONSET, DELTA_CROSS, TAU = -0.209, 0.180, 0.176
 MOD = [98, 100, 105, 106, 108, 110, 114, 117, 119, 121, 125, 130, 134, 135, 138, 143]
 PRIMES = [97, 113, 127, 139]
@@ -116,16 +116,17 @@ for n in MOD:
         bydim[p[3]].append(p[2])
     dims = sorted(bydim)
     # the measured onset cell and the one above it
-    Lm = min(dims, key=lambda d: abs(math.log10(law.params(d, n)) - meas))
-    up = [d for d in dims if d > Lm]
+    Lm = (min(dims, key=lambda d: abs(math.log10(law.params(d, n)) - meas))
+          if meas is not None else None)
+    up = [d for d in dims if d > Lm] if Lm is not None else []
     f0 = np.mean(bydim[Lm]) if bydim.get(Lm) else float('nan')
     f1 = np.mean(bydim[up[0]]) if up else float('nan')
     lo, hi = ols_onset_boot(pts)
     res[n] = dict(meas=meas, logit=xs, lin=lin, ci=(lo, hi), cross=cross, f0=f0, f1=f1)
-    print('%3d  %.3f    %s  %s  %.3f   %-10s  %.1f            %.1f              %s' % (
-        n, meas,
+    print('%3d  %-6s   %s  %s  %.3f   %-10s  %.1f            %.1f              %s' % (
+        n, ('%.3f' % meas) if meas is not None else 'n/a',
         ('%.3f' % xs) if xs else '  --  ',
-        ('%+.3f' % (xs - meas)) if xs else '  --  ',
+        ('%+.3f' % (xs - meas)) if (xs and meas is not None) else '  --  ',
         cross, 'YES' if (xs and xs > cross) else 'no',
         f0, f1, ('%.3f' % lin) if lin else '--'))
 
@@ -136,11 +137,12 @@ for n in MOD:
     r = res[n]
     L = CO[n]['L']
     pred = L + DELTA_ONSET
-    rm = r['meas'] - pred
+    rm = (r['meas'] - pred) if r['meas'] is not None else None
     rl = (r['logit'] - pred) if r['logit'] else None
     rows_out.append((n, rm, rl, r['logit'], r['cross'], r['meas']))
-    print('%3d  meas r=%+.3f   logit r=%s   L=%.3f pred=%.3f' % (
-        n, rm, ('%+.3f' % rl) if rl is not None else '  --  ', L, pred))
+    print('%3d  meas r=%s   logit r=%s   L=%.3f pred=%.3f' % (
+        n, ('%+.3f' % rm) if rm is not None else '  n/a  ',
+        ('%+.3f' % rl) if rl is not None else '  --  ', L, pred))
 
 for lab, idx in (('pre-registered', 1), ('logistic (post-hoc)', 2)):
     vals = [x[idx] for x in rows_out if x[idx] is not None]
@@ -151,13 +153,16 @@ for lab, idx in (('pre-registered', 1), ('logistic (post-hoc)', 2)):
     brk = [x[0] for x in rows_out if x[idx] is not None and abs(x[idx]) > TAU]
     print('%-20s n=%d mean %+.3f SD %.3f SE %.3f  %.1f SE from 0  breaks %d: %s' % (
         lab, k, mean, sd, se, abs(mean) / se, len(brk), brk))
-    dl = [(x[5] if idx == 1 else x[3]) - x[4] for x in rows_out if (x[idx] is not None)]
+    dl = [(x[5] if idx == 1 else x[3]) - x[4] for x in rows_out
+          if (x[idx] is not None and (x[5] if idx == 1 else x[3]) is not None)]
     print('    delay (onset - cross): median %+.3f mean %+.3f' % (st.median(dl), st.mean(dl)))
 
 print()
 print('=== the two moduli whose onset sits above their own crossover')
-for n in (121, 138):
+for n in MOD:
     r = res[n]
+    if r['meas'] is None or r['meas'] <= r['cross']:
+        continue
     print('n=%d measured onset %.3f  logistic onset %s  crossover %.3f  onset-cross: meas %+.3f, logit %s' % (
         n, r['meas'], ('%.3f' % r['logit']) if r['logit'] else '--', r['cross'],
         r['meas'] - r['cross'], ('%+.3f' % (r['logit'] - r['cross'])) if r['logit'] else '--'))
@@ -207,7 +212,7 @@ if ds:
     print('smooth-calibrated: n=%d mean %+.3f SD %.3f SE %.3f  %.1f SE from 0  breaks %d: %s' % (
         k, mean, sd, se, abs(mean) / se, len(brk), brk))
     print('delay (onset-cross) smooth: median %+.3f  vs pre-registered %+.3f' % (
-        st.median(delays), st.median([CO[n]['onset'] - CO[n]['cross'] for n in MOD])))
+        st.median(delays), st.median([CO[n]['onset'] - CO[n]['cross'] for n in MOD if CO[n]['onset'] is not None])))
 json.dump({str(k): {kk: (vv if not isinstance(vv, tuple) else list(vv)) for kk, vv in v.items()}
            for k, v in res.items()}, open(os.path.join(WORK, 'sens.json'), 'w'), indent=1)
 print('\nwrote', os.path.join(WORK,'sens.json'))

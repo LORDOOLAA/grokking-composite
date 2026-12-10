@@ -18,7 +18,7 @@ from collections import defaultdict
 sys.path.insert(0, HERE)
 import law, analyze
 
-LEDGER = os.path.join(DATA, 'ledger_stageB.jsonl')
+LEDGER = os.path.join(DATA, 'ledger_stageD.jsonl')
 DELTA_CROSS, DELTA_ONSET = 0.180, -0.209
 TAU = 0.176
 Z = {105: .0348, 110: .0293, 114: .0257, 130: .0250, 138: .0213,

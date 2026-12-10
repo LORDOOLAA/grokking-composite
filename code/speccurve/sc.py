@@ -3,7 +3,7 @@ import numpy as np
 from collections import defaultdict
 from scipy import stats as sstats
 
-LEDB = '../../data/ledger_stageB.jsonl'
+LEDB = '../../data/ledger_stageD.jsonl'
 LEDA = '../../data/ledger_stageA.jsonl'
 MOD = [98,100,105,106,108,110,114,117,119,121,125,130,134,135,138,143]
 PR = [97,113,127,139]

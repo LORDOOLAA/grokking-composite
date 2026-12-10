@@ -245,7 +245,7 @@ def chi2_3_cdf(x):
 
 def main():
     A = analyze.load(os.path.join(DATA, 'ledger_stageA.jsonl'))
-    B = analyze.load(os.path.join(DATA, 'ledger_stageB.jsonl'))
+    B = analyze.load(os.path.join(DATA, 'ledger_stageD.jsonl'))
     rec = {}
     for recs, ns in ((A, PRIMES), (B, COMPS)):
         bys = figdata.by_modulus(recs, ns)
@@ -376,7 +376,7 @@ def main():
     for key, tex in names:
         x = [c[key] for c in COV]
         rc, pc = perm_p(x, cr, rng)
-        ro, po = perm_p(x, [rec[n]['r_onset'] for n in COMPS], rng)
+        ro, po = perm_p(x, [rec[n]['r_onset'] for n in COMPS if rec[n]['r_onset'] is not None], rng)
         covrows.append(dict(key=key, tex=tex, r_cross=rc, p_cross=pc, r_onset=ro, p_onset=po))
     out['covariates'] = covrows
 

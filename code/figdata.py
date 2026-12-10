@@ -134,7 +134,7 @@ def bootstrap(by, n, k=1000, seed=11):
 
 def main():
     primes = analyze.load(os.path.join(DATA, 'ledger_stageA.jsonl'))
-    comps = analyze.load(os.path.join(DATA, 'ledger_stageB.jsonl'))
+    comps = analyze.load(os.path.join(DATA, 'ledger_stageD.jsonl'))
     data = {'primes': {}, 'composites': {}}
     for label, recs, ns, store in (('primes', primes, PRIMES, data['primes']),
                                    ('composites', comps, sorted({r['n'] for r in comps if r['op'] == '*'}),

@@ -1,41 +1,35 @@
 {
  "all_360": {
   "n": 360,
-  "holds": 165,
-  "share": 0.4583333333333333,
-  "median_dex": 0.028715583652161376,
+  "holds": 168,
+  "share": 0.4666666666666667,
+  "median_dex": 0.02826714924876845,
   "iqr_dex": [
    -0.12467176961426263,
-   0.28722105579474444
+   0.28831501184646713
   ],
   "n_dex": 270,
-  "honest_p": 0.01324668832791802,
-  "m_eff": 3.1684499716689087,
+  "honest_p": 0.007748062984253936,
+  "m_eff": 3.2383330733711255,
   "primary": {
-   "est": 0.1483593931516296,
-   "raw_p": 0.000999750062484379,
-   "adj_p": 0.05573606598350413,
-   "nimp": 0
+   "est": 0.14048283067894507,
+   "raw_p": 0.0014996250937265683,
+   "adj_p": 0.056735816045988506,
+   "nimp": 1
   }
  },
  "identified_only": {
-  "n": 96,
-  "holds": 18,
-  "share": 0.1875,
-  "median_dex": -0.015837591671733674,
+  "n": 72,
+  "holds": 0,
+  "share": 0.0,
+  "median_dex": -0.02387906661432042,
   "iqr_dex": [
-   -0.12993495493994342,
-   0.006708515852566065
+   -0.12467176961426263,
+   -0.0007238136248663984
   ],
-  "n_dex": 72,
-  "honest_p": 0.009747563109222694,
-  "m_eff": 3.2728993245706923,
-  "primary": {
-   "est": 0.1483593931516296,
-   "raw_p": 0.000999750062484379,
-   "adj_p": 0.015246188452886777,
-   "nimp": 0
-  }
+  "n_dex": 54,
+  "honest_p": 0.775806048487878,
+  "m_eff": 3.29299042601805
  },
  "levels": [
   {
@@ -43,8 +37,8 @@
    "level": "prereg",
    "n_full": 72,
    "share_full": 0.625,
-   "n_id": 24,
-   "share_id": 0.75
+   "n_id": 0,
+   "share_id": null
   },
   {
    "axis": "threshold rule",
@@ -74,7 +68,7 @@
    "axis": "threshold rule",
    "level": "smooth",
    "n_full": 72,
-   "share_full": 0.2916666666666667,
+   "share_full": 0.3333333333333333,
    "n_id": 0,
    "share_id": null
   },
@@ -83,8 +77,8 @@
    "level": "full",
    "n_full": 120,
    "share_full": 0.425,
-   "n_id": 48,
-   "share_id": 0.375
+   "n_id": 24,
+   "share_id": 0.0
   },
   {
    "axis": "fit window",
@@ -98,7 +92,7 @@
    "axis": "fit window",
    "level": "lower",
    "n_full": 120,
-   "share_full": 0.475,
+   "share_full": 0.5,
    "n_id": 24,
    "share_id": 0.0
   },
@@ -106,130 +100,137 @@
    "axis": "seed rule",
    "level": "all",
    "n_full": 120,
-   "share_full": 0.4583333333333333,
-   "n_id": 32,
-   "share_id": 0.1875
+   "share_full": 0.4666666666666667,
+   "n_id": 24,
+   "share_id": 0.0
   },
   {
    "axis": "seed rule",
    "level": "nocens",
    "n_full": 120,
-   "share_full": 0.4583333333333333,
-   "n_id": 32,
-   "share_id": 0.1875
+   "share_full": 0.4666666666666667,
+   "n_id": 24,
+   "share_id": 0.0
   },
   {
    "axis": "seed rule",
    "level": "min8",
    "n_full": 120,
-   "share_full": 0.4583333333333333,
-   "n_id": 32,
-   "share_id": 0.1875
+   "share_full": 0.4666666666666667,
+   "n_id": 24,
+   "share_id": 0.0
   },
   {
    "axis": "prime baseline",
    "level": "prereg",
    "n_full": 180,
-   "share_full": 0.55,
-   "n_id": 48,
-   "share_id": 0.1875
+   "share_full": 0.5666666666666667,
+   "n_id": 36,
+   "share_id": 0.0
   },
   {
    "axis": "prime baseline",
    "level": "reest",
    "n_full": 180,
    "share_full": 0.36666666666666664,
-   "n_id": 48,
-   "share_id": 0.1875
+   "n_id": 36,
+   "share_id": 0.0
   },
   {
    "axis": "aggregation",
    "level": "mean",
    "n_full": 90,
    "share_full": 0.6333333333333333,
-   "n_id": 24,
-   "share_id": 0.25
+   "n_id": 18,
+   "share_id": 0.0
   },
   {
    "axis": "aggregation",
    "level": "median",
    "n_full": 90,
-   "share_full": 0.6,
-   "n_id": 24,
-   "share_id": 0.25
+   "share_full": 0.6333333333333333,
+   "n_id": 18,
+   "share_id": 0.0
   },
   {
    "axis": "aggregation",
    "level": "sign",
    "n_full": 90,
    "share_full": 0.6,
-   "n_id": 24,
-   "share_id": 0.25
+   "n_id": 18,
+   "share_id": 0.0
   },
   {
    "axis": "aggregation",
    "level": "ncov",
    "n_full": 90,
    "share_full": 0.0,
-   "n_id": 24,
+   "n_id": 18,
    "share_id": 0.0
   }
  ],
  "one_way": [
   {
    "threshold_rule": "prereg",
+   "fit_window": "full",
+   "substituted": 1,
+   "identified_mean": 0.10952240432486111,
+   "substituted_mean": 0.6048892259902047
+  },
+  {
+   "threshold_rule": "prereg",
    "fit_window": "lower",
    "substituted": 1,
-   "identified_mean": 0.12176488896927212,
+   "identified_mean": 0.10952240432486111,
    "substituted_mean": 0.48556697085503353
   },
   {
    "threshold_rule": "prereg",
    "fit_window": "narrow",
    "substituted": 1,
-   "identified_mean": 0.14316066012548748,
+   "identified_mean": 0.13091817548107648,
    "substituted_mean": 0.43283121054136886
   },
   {
    "threshold_rule": "strict",
    "fit_window": "full",
    "substituted": 3,
-   "identified_mean": 0.27782869505809044,
+   "identified_mean": 0.29555468099587734,
    "substituted_mean": 0.6063834493671028
   },
   {
    "threshold_rule": "strict",
-   "fit_window": "lower",
-   "substituted": 4,
-   "identified_mean": 0.24121474578758137,
-   "substituted_mean": 0.4920918010593335
+   "fit_window": "narrow",
+   "substituted": 5,
+   "identified_mean": 0.2339128308620267,
+   "substituted_mean": 0.4316039509165469
   },
   {
    "threshold_rule": "strict",
-   "fit_window": "narrow",
-   "substituted": 4,
-   "identified_mean": 0.24121474578758137,
-   "substituted_mean": 0.4325399105799993
-  },
-  {
-   "threshold_rule": "smooth",
    "fit_window": "lower",
-   "substituted": 7,
-   "identified_mean": -0.08464901825791162,
-   "substituted_mean": 0.4903339007730897
+   "substituted": 6,
+   "identified_mean": 0.21403254585402473,
+   "substituted_mean": 0.49240541888913775
   },
   {
    "threshold_rule": "smooth",
    "fit_window": "full",
    "substituted": 8,
-   "identified_mean": -0.07533967955146911,
-   "substituted_mean": 0.6098469982143451
+   "identified_mean": -0.061586202161590914,
+   "substituted_mean": 0.6097970275702933
+  },
+  {
+   "threshold_rule": "smooth",
+   "fit_window": "lower",
+   "substituted": 8,
+   "identified_mean": -0.0636824879244837,
+   "substituted_mean": 0.49055882725474687
   },
   {
    "threshold_rule": "smooth",
    "fit_window": "narrow",
    "substituted": 13,
-   "identified_mean": 0.0171435312746743,
+   "identified_mean": 0.02020739359332845,
    "substituted_mean": 0.43011403067529486
   }
  ]

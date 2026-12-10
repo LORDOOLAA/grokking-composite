@@ -26,7 +26,7 @@ import numpy as np
 sys.path.insert(0, HERE)
 import law
 
-LEDGER = os.path.join(DATA, 'ledger_stageB.jsonl')
+LEDGER = os.path.join(DATA, 'ledger_stageD.jsonl')
 LEDGER_A = os.path.join(DATA, 'ledger_stageA.jsonl')
 DELTA_CROSS, DELTA_ONSET, TAU = 0.180, -0.209, 0.176
 MOD = [98, 100, 105, 106, 108, 110, 114, 117, 119, 121, 125, 130, 134, 135, 138, 143]
@@ -190,12 +190,13 @@ for n in MOD:
     pre = CO[n]['cross']
     res[n] = dict(L=CO[n]['L'], pre=pre, s=lg, lin=lo, onset=on, meas_onset=CO[n]['onset'],
                   r_pre=None if pre is None else pre - (CO[n]['L'] + DELTA_CROSS))
-    print('%4d  %.3f  %s  %s   %s  %s  %s  %.3f' % (
+    print('%4d  %.3f  %s  %s   %s  %s  %s  %s' % (
         n, CO[n]['L'], '%.3f' % pre if pre else '  --  ',
         '%+.3f' % res[n]['r_pre'] if res[n]['r_pre'] is not None else '  --  ',
         '%.3f' % lg if lg else '  --  ',
         '%+.3f' % (lg - (CO[n]['L'] + DELTA_CROSS)) if lg else '  --  ',
-        '%.3f' % on if on else '  --  ', CO[n]['onset']))
+        '%.3f' % on if on else '  --  ',
+        ('%.3f' % CO[n]['onset']) if CO[n]['onset'] is not None else '  n/a '))
 
 print()
 print('=== 2. primes: offset delta = cross - L')
@@ -284,7 +285,7 @@ psc = {n: cross_estimators(PPAIRS[n])[0] for n in PRIMES}
 pdl_s = [pon[n] - psc[n] for n in PRIMES if pon[n] and psc[n]]
 pdl_pre = [PR[n]['onset'] - PR[n]['cross'] for n in PRIMES]
 cdl_s = [res[n]['onset'] - res[n]['s'] for n in MOD if res[n]['onset'] and res[n]['s']]
-cdl_pre = [CO[n]['onset'] - CO[n]['cross'] for n in MOD if CO[n]['cross']]
+cdl_pre = [CO[n]['onset'] - CO[n]['cross'] for n in MOD if CO[n]['cross'] and CO[n]['onset'] is not None]
 print('  primes: pre-reg median %+.3f   smooth median %+.3f' % (st.median(pdl_pre), st.median(pdl_s)))
 print('  comps : pre-reg median %+.3f   smooth median %+.3f' % (st.median(cdl_pre), st.median(cdl_s)))
 print('  compression: pre-reg %+.3f   smooth %+.3f' % (

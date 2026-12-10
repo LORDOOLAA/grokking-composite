@@ -86,7 +86,8 @@ def f1():
         ax.plot(xl, lg, ls='--', color='#0072B2', lw=1.0)
         ax.plot(xl, lm, ls='--', color='#D55E00', lw=1.0)
         ax.axvline(d['cross'], color='0.25', ls='--', lw=0.9)
-        ax.axvline(d['onset'], color='0.25', ls=':', lw=0.9)
+        if d['onset'] is not None:
+            ax.axvline(d['onset'], color='0.25', ls=':', lw=0.9)
         ax.set_title(titles[n], pad=2)
         ax.set_xlim(min(xg + xm) - 0.03, max(xg + xm) + 0.03)
         ax.set_ylim(0.95, 4.55)
@@ -185,14 +186,14 @@ def f4():
     pn = sorted(P)
     cn = sorted(C)
     pdel = [P[n]['delay'] for n in pn]
-    cdel = [C[n]['delay'] for n in cn]
+    cdel = [C[n]['delay'] for n in cn if C[n]['delay'] is not None]
     ax.axhline(np.median(pdel), color='0.15', lw=1.0, ls='-')
     ax.axhline(np.median(cdel), color='0.15', lw=1.0, ls='--')
     ax.text(5.86, np.median(pdel) - 0.02, 'primes  %+.3f' % np.median(pdel), fontsize=6.4, ha='right', va='top')
     ax.text(5.86, np.median(cdel) + 0.02, 'composites  %+.3f' % np.median(cdel), fontsize=6.4, ha='right', va='bottom')
     for g in GROUPS:
         src = P if g == 'prime' else {k: v for k, v in C.items() if v['group'] == g}
-        pts = list(src.values())
+        pts = [v for v in src.values() if v.get('delay') is not None]
         if not pts:
             continue
         sx = STYLE[g]
@@ -204,12 +205,13 @@ def f4():
     ax.set_ylim(-0.55, 0.33)
 
     ax = axes[1]
+    cn = [n for n in cn if C[n]['onset'] is not None]
     xs = np.array([C[n]['cross'] for n in cn])
     ys = np.array([C[n]['onset'] for n in cn])
     lim = np.array([5.10, 5.90])
     ax.plot(lim, lim, color='0.6', lw=0.8, ls=':')
     ax.plot(lim, lim - 0.389, color='0.15', lw=1.0, ls='-')
-    ax.plot(lim, lim - 0.166, color='0.15', lw=1.0, ls='--')
+    ax.plot(lim, lim - 0.176, color='0.15', lw=1.0, ls='--')
     for g in ('sqfree3', 'nsf', 'tierB'):
         m = [C[n]['group'] == g for n in cn]
         sx = STYLE[g]
@@ -219,7 +221,7 @@ def f4():
     ax.text(0.03, 0.96, '$\\rho=%+.2f$, $p=%.4f$\nslope $%+.2f$, $R^2=%.2f$' % (rho, p, fit['beta'][1], fit['r2']),
             transform=ax.transAxes, va='top', fontsize=6.6)
     ax.text(5.72, 5.72 - 0.389 + 0.015, 'primes $-0.389$', fontsize=6.2, rotation=38, ha='left', va='bottom')
-    ax.text(5.56, 5.56 - 0.166 + 0.015, 'composites $-0.166$', fontsize=6.2, rotation=38, ha='left', va='bottom')
+    ax.text(5.56, 5.56 - 0.176 + 0.015, 'composites $-0.176$', fontsize=6.2, rotation=38, ha='left', va='bottom')
     ax.set_xlim(*lim)
     ax.set_ylim(*lim)
     ax.set_xlabel(r'measured crossover  $\log_{10}P$')
