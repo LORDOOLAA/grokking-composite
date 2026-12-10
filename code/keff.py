@@ -284,6 +284,13 @@ def main():
     for key, tex, f in BUDGETS:
         Lv = {n: l_from_K(n, f(n)) for n in meas}
         off = st.median([meas[n] - Lv[n] for n in PRIMES])
+        if key == 'law':
+            # The law's own row is the pre-registered residual column: its offset is
+            # delta_cross = +0.180, fixed on these same four primes in prereg/baseline.md
+            # and rounded there to three decimals (the unrounded median is 0.180496).
+            # Using it keeps this row identical to the r_cross column of Tables 1 and 2
+            # instead of differing from it in the third decimal.
+            off = DELTA_CROSS
         rr = [meas[n] - Lv[n] - off for n in COMPS]
         sh = [rec[n]['L'] - Lv[n] for n in COMPS]
         rival.append(dict(key=key, tex=tex, offset=off, mean=st.mean(rr), sd=st.stdev(rr),
@@ -314,6 +321,12 @@ def main():
     v_seed = seed_rms ** 2
     pr = [rec[n]['r_cross'] for n in PRIMES]
     s_prime = st.stdev(pr)
+    # Seed noise alone, on the primes: the per-seed crossing varies by this much, so a
+    # ten-seed mean carries that much over sqrt(10). This is the null the quartet's own
+    # standard deviation should be judged against; the between-modulus spread of the
+    # composites is the quantity in dispute and cannot serve as the null for it.
+    seed_prime = st.mean([rec[n]['seed_sd'] for n in PRIMES])
+    v_seednoise = (seed_prime / math.sqrt(10)) ** 2
     dec = dict(mean=st.mean(cr), sd=s_tot, se=s_tot / math.sqrt(len(cr)),
                seed_sd_mean=st.mean(seed), seed_sd_rms=seed_rms,
                seed_sd_min=min(seed), seed_sd_min_n=COMPS[seed.index(min(seed))],
@@ -330,6 +343,10 @@ def main():
                p_boot=chi2_3_cdf(3 * (s_prime / math.sqrt(v_tot - v_boot)) ** 2),
                p_seed=chi2_3_cdf(3 * (s_prime / math.sqrt(v_tot - v_seed)) ** 2),
                expected_sd4_boot=0.9213 * math.sqrt(v_tot - v_boot),
+               seed_sd_prime=seed_prime,
+               sd10_seednoise=math.sqrt(v_seednoise),
+               expected_sd4_seednoise=0.9213 * math.sqrt(v_seednoise),
+               p_seednoise=chi2_3_cdf(3 * (s_prime / math.sqrt(v_seednoise)) ** 2),
                n_seeds_all=all(rec[n]['n_seed_cross'] == rec[n]['n_seeds'] for n in rec))
     out['decomp'] = dec
 
@@ -402,6 +419,10 @@ def main():
               dec['sd_between_seed'], 100 * dec['share_seed']))
     print('prime residuals %s SD %.3f; P(sample SD <= that | 4 draws) = %.4f / %.4f' % (
         ['%+.3f' % x for x in dec['prime_resid']], dec['prime_sd'], dec['p_boot'], dec['p_seed']))
+    print('seed-noise null for the quartet: per-seed SD on the primes %.3f, ten-seed mean %.3f, '
+          'expected SD of 4 draws %.3f, P(sample SD <= %.3f) = %.3f' % (
+              dec['seed_sd_prime'], dec['sd10_seednoise'], dec['expected_sd4_seednoise'],
+              dec['prime_sd'], dec['p_seednoise']))
     print('every modulus identifies a crossover for every seed: %s' % dec['n_seeds_all'])
     print()
     print('=== 4. covariates (permutation p, %d shuffles)' % NPERM)
