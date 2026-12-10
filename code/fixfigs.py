@@ -93,6 +93,10 @@ def f4():
     xr = np.array([C[n]['r_cross'] for n in cn])
     yr = np.array([C[n]['r_onset'] for n in cn])
     lim = 0.3
+    # The ordinate runs above the abscissa's range because the two largest onset residuals,
+    # +0.547 (n=121) and +0.433 (n=138), sit above 0.3 and must stay visible: the panel is
+    # the control computed on all sixteen, so clipping two of them would misstate it.
+    ylim = (-lim, 0.60)
     ax.axhline(0.0, color='0.55', lw=0.7, zorder=1)
     ax.axvline(0.0, color='0.55', lw=0.7, zorder=1)
     ax.add_patch(Rectangle((-TAU, -TAU), 2 * TAU, 2 * TAU, fill=False, ec='0.55',
@@ -107,7 +111,7 @@ def f4():
             % (rho, p, fit['beta'][1], fit['r2']), transform=ax.transAxes, va='top', ha='right',
             fontsize=6.2)
     ax.set_xlim(-lim, lim)
-    ax.set_ylim(-lim, lim)
+    ax.set_ylim(*ylim)
     ax.set_xlabel(r'crossing residual $r_{\rm cross}$ (dex)')
     ax.set_ylabel(r'onset residual $r_{\rm onset}$ (dex)')
     ax.set_title('(b) no relation once $L(n)$ is removed', fontsize=7.4, loc='left')
