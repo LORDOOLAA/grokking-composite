@@ -883,16 +883,11 @@ since the two largest residuals are also the two whose sign flips under a median
 (Section~\ref{sec:sensitivity}).
 
 An earlier version of this paper read the shorter delay on composites as the mechanism behind the
-late onset. That reading was wrong twice over. The delay is an identity: both estimators are
-measured against the same $L(n)$, so their difference is fixed by the two offsets, and the
-measured $-0.176$ against $-0.389$ dex carries no information beyond the onset residual itself.
-The two estimators are defined on different thresholds, so the difference between them is a
-difference of offsets and not a duration; a matched-threshold version would need an onset read off
-the same comparison as the crossing, and the variants we tried identify too few moduli to report.
-The late onset therefore stands or falls on the onset residual alone, which is what the sensitivity
-check addresses. For sizing, the usable number is the budget: a composite crosses over where the law
-puts it after a reduction of about a sixth in $K$, so a practitioner reading $L(n)$ as a requirement
-is mildly conservative rather than the reverse.
+late onset. That reading was wrong twice over: the delay is an identity between two estimators
+rather than a duration, and the two are measured against different thresholds
+(Section~\ref{sec:partial}). The late onset therefore stands or falls on the onset residual alone,
+which is what the sensitivity check addresses. Section~\ref{sec:limitations} gives a further reason
+the ratio cannot be read as a physical quantity here.
 
 The correlation between measured crossing and measured onset ($\rho=+0.861$) looked like the part
 of the capacity account that transfers cleanly, and it does not. Both quantities are estimates of
@@ -956,8 +951,7 @@ onset is not among the claims we defend.
 \label{sec:limitations}
 
 \emph{The tolerance is coarse.} $\tau=0.176$ dex is a factor of $1.5$ in parameter count, fixed
-from the Gate 1 pass line before any composite ran. It is not derived from the law's own error;
-it is a floor set by our willingness to call a recipe-level reproduction a reproduction. With
+from the Gate 1 pass line before any composite ran.  With
 $\sigma_{\rm prime}=0.009$ dex for the crossing, the second term of
 $\tau=\max(0.176,2\sigma_{\rm prime})$ never binds, so the tolerance is entirely
 floor-dominated. A finer tolerance would break more moduli, and we report the raw residuals
@@ -993,6 +987,16 @@ about deeper models, wider attention, other sequence lengths, or other regularis
 onset time depends strongly on weight decay and data fraction, the dependence \citet{liu2023} trace
 to the weight norm; we hold both fixed, so our
 comparison across moduli is not confounded by them but also does not explore them.
+
+\emph{The norm never contracts in this recipe.} The delay law of \citet{normsep2026} is written in
+the logarithm of a norm ratio, which needs the parameter norm to rise inside a run. Under weight
+decay $1.0$ it never rises. In a separate 44-cell diagnostic we ran the forty composite cells and
+four Stage A primes at seed $42$ and matched width; the norm peaks at the first epoch in every run.
+Peak over initial value is $0.981$ to $0.990$ on the composites and $0.982$ to $0.990$ on the
+primes, so the classes are indistinguishable. The ratio is therefore not measurable on either class:
+a second reason to withdraw the delay, independent of the identity argument. The limits are one
+seed, one width rank for the primes, and four primes against forty composites. The diagnostic is not
+part of the archived set.
 
 \emph{This is a recipe-level reproduction.} The authors' run databases are not public, so the
 Stage A offsets are measured on our runs, not theirs. The prime crossing residuals we measure
