@@ -477,7 +477,7 @@ fails by more than the tolerance, and it fails by an order of magnitude more. Th
 separable here and we do not claim otherwise. Replacing $\log_2(n+2)$ by $\log_2 n$ moves the
 prediction by less than $0.01$ dex over $n=98$ to $143$. Dropping the logarithm altogether is
 absorbed by the refitted offset, which rises to $1.296$ dex, and leaves only a scatter that grows
-from $0.079$ to $0.090$ dex. The ``bits per label'' reading of $K$ is therefore untested by this
+from $0.080$ to $0.093$ dex. The ``bits per label'' reading of $K$ is therefore untested by this
 experiment; the factored reading is tested and rejected.
 
 Figure~\ref{fig:againstlaw} shows the same thing as a scatter against the prediction. The
@@ -749,8 +749,8 @@ estimators, not a physical delay: by Eq.~\eqref{eq:identity} it is the differenc
 residuals less $0.389$. Horizontal lines mark the prime median ($-0.389$ over four primes, black
 squares) and the composite median ($-0.176$ over fifteen composites). (b) Onset residual against
 crossover residual, both measured after removing $L(n)$, with the $\pm\tau$ tolerance square and
-the least-squares fit (slope $+0.13$, $R^2=0.00$); the rank correlation is $-0.05$ ($p=0.87$).
-Once $L(n)$ is removed the two estimators carry no shared information.}
+the least-squares fit (slope $+0.38$, $R^2=0.06$); the rank correlation is $+0.26$ ($p=0.34$).
+Once $L(n)$ is removed the two estimators share little information, and what remains does not reach significance.}
 \label{fig:delay}
 \end{figure}
 
@@ -827,7 +827,7 @@ held at $0.180$ and $-0.125$ dex with the offset refitted under the same smooth 
 range of $0.67$ to $1.01$ to a mean of $0.83$ with a range of $0.68$ to $0.99$. The four moduli that
 break do so under every variant: at $n=100$, $117$, $119$ and $143$ the smooth residuals are
 $-0.227$, $-0.199$, $-0.240$ and $-0.241$ dex, beyond $\tau$ by at least $0.02$ and barely moved
-from their pre-registered values of $-0.231$, $-0.200$, $-0.225$ and $-0.234$. The count of moduli
+from their pre-registered values of $-0.231$, $-0.200$, $-0.225$ and $-0.225$. The count of moduli
 inside $\tau$ falls from twelve to eleven with the offset held and to ten with it refitted, because
 $n=108$ and $n=135$ land $0.007$ and $0.019$ dex beyond $\tau$; both are within the width of the
 estimator noise, which is the other reason the count is not the quantity to report. The rank
@@ -887,13 +887,13 @@ Three claims do not survive, and we withdraw them. The first is that the measure
 measured onset are related: the correlation ($\rho=+0.861$) looked like the part of the capacity
 account that transfers cleanly, and it does not. Both quantities are estimates of $L(n)$, which spans
 most of their variation, so the correlation is close to what two noisy copies of the same coordinate
-produce on their own. With $L(n)$ removed from both, the residual correlation is $+0.07$ (Pearson)
-and $-0.05$ (Spearman, $p=0.87$). The second is the ordinal claim, that a modulus which crosses over
+produce on their own. With $L(n)$ removed from both, the residual correlation is $+0.25$ (Pearson)
+and $+0.26$ (Spearman, $p=0.34$): a weak positive association that does not reach significance. The second is the ordinal claim, that a modulus which crosses over
 late also groks late: the onsets are in fact ordered the way $L(n)$ orders them (Spearman $+0.918$),
 and so are the crossings ($+0.912$), so the ordering is there, but it belongs to $L(n)$, and the
 crossing adds none of its own. A study that wants to test the law's ordering as a separate claim
 needs estimates whose error is small against the $0.6$ dex spread of $L(n)$ across the moduli, and
-ours are not: the onset interval is $\pm0.05$ dex at best and one-sided at seven of sixteen moduli.
+ours are not: the onset interval is $\pm0.05$ dex at best and one-sided at nine of sixteen moduli.
 The third is that the shorter delay on composites is the mechanism behind the late onset. That
 reading is wrong twice over: the delay is an identity between two estimators, not a duration, and the
 two are measured against different thresholds (Section~\ref{sec:partial}). The $0.2$ dex of headroom
