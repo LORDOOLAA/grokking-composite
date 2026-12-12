@@ -55,7 +55,7 @@ tolerance and all three breaks positive, robust to seed rule and prime baseline,
 
 The crossing and onset correlate
 ($\rho=+0.861$) only because both estimate the same quantity $L(n)$; with $L(n)$ removed, the
-residuals are unrelated ($p=0.87$). The delay's apparent compression is not an independent
+residuals are unrelated ($p=0.34$). The delay's apparent compression is not an independent
 measurement: the composite median of $-0.176$ dex is the residual difference $0.213$ plus the prime
 offset $-0.389$, not a duration.
 
@@ -706,13 +706,13 @@ measured crossing and measured onset is $+0.861$ ($p=0.0001$) and the OLS slope 
 ($t=6.36$) with $R^2=0.76$. Almost all of it is the law's own coordinate. Both quantities carry
 $L(n)$, which spans $5.19$ to $5.78$ over the grid and dominates their variation, so two noisy
 estimators of the same function correlate with each other whether or not anything else links them.
-Removing $L(n)$ leaves no relation between what is left: the residuals of the two quantities have
-a Pearson correlation of $+0.07$ and a Spearman $\rho$ of $-0.05$ ($p=0.87$ over $10{,}000$
-permutations). The onsets themselves are ordered the way $L(n)$ orders them (Spearman $+0.918$), and
+Removing $L(n)$ leaves little relation between what is left: the residuals of the two quantities
+have a Pearson correlation of $+0.25$ and a Spearman $\rho$ of $+0.26$ ($p=0.34$ over $10{,}000$
+permutations), a weak association that does not reach significance. The onsets themselves are ordered the way $L(n)$ orders them (Spearman $+0.918$), and
 so are the crossings ($+0.912$); the control shows that the crossing carries no ordinal information
 beyond $L(n)$, not that the ordering is absent.
-Figure~\ref{fig:delay}(b) shows that residual scatter, with no slope and no ordering, and the bulk
-of the points inside the tolerance square.
+Figure~\ref{fig:delay}(b) shows that residual scatter, with a shallow slope and no significant
+ordering, and the bulk of the points inside the tolerance square.
 
 The delay behaves the same way, because it is an arithmetic identity. Both residuals are measured
 against the same $L(n)$, so
@@ -775,7 +775,7 @@ standard deviation of $0.017$ dex for the modulus estimate, measured by the seed
 an observed spread of $0.080$ dex that leaves a between-modulus standard deviation of $0.0776$ dex,
 so $95\%$ of the variance is real variation between moduli rather than seed noise; the same
 subtraction with the root-mean-square bootstrap error instead of its mean gives $0.0773$ dex and
-$94\%$, and treating a single seed as the error gives $0.0644$ dex and $66\%$. If one refuses to
+$94\%$, If one refuses to
 credit the ten-seed average and treats a modulus estimate as no better than a single seed, the
 between-modulus figure falls to $0.054$ dex and the share to $46\%$; that is the conservative bound,
 and the conclusion does not depend on which of the two is used.
