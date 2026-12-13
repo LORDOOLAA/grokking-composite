@@ -36,8 +36,8 @@ prints and is the source the paper includes; `mktables.py` writes its own draft 
 `numpy`, `matplotlib` and `scipy`, and `pdflatex`. If `booktabs` is
 not installed the table sources fall back to plain rules and still compile.
 
-This was tested on a clean unpack of this archive: `unzip`, `sh reproduce.sh`, under a minute, a
-26-page `paper/main.pdf`. The specification-curve step reads only the two ledgers and takes about a
+This was tested on a clean clone of this repository: `git clone`, `sh reproduce.sh`, about eighty
+seconds on one laptop CPU, a 27-page `paper/main.pdf`. The specification-curve step reads only the two ledgers and takes about a
 second; it prints the numbers in Section 4.4 and Appendix C and writes both appendix tables and
 Figure 6. The analysis path takes no GPU and no network.
 

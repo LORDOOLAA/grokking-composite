@@ -1073,9 +1073,9 @@ The pre-registration, including the decision rules and the Stage A offsets, was 
 public repository before the first composite run. The decision rules are \texttt{predictions.md} at
 commit \texttt{0f4af06} and the Stage A offsets are \texttt{baseline.md} at commit \texttt{47552506},
 both in \texttt{github.com/\allowbreak LORDOOLAA/\allowbreak grokking-composite}, both predating the
-first Stage B run. The file
-\texttt{predictions.md} in that repository still carries \texttt{DRAFT} in its status line, written
-when the commit was made; the commit and its timestamp are the pre-registration. The archive contains the ledger of all $4310$ analysed runs (one JSON line per run with wall
+first Stage B run. The commit and its timestamp are the pre-registration: the rules and predictions
+in that file are unchanged from the commit, and the only later edit is its status line, corrected
+once the document was in fact committed. The archive contains the ledger of all $4310$ analysed runs (one JSON line per run with wall
 time, epoch counts and accuracy summary), the analysis and figure
 scripts, the LaTeX source of this paper, and the Stage A environment record. The ledger file holds
 $4345$ lines: the $35$ beyond the analysed $4310$ are failed attempts that were re-run, kept for
@@ -1085,9 +1085,10 @@ Section~\ref{sec:spread} are computed by \texttt{code/keff.py}, which reads only
 the printed law constants, and which writes the sources of Tables~\ref{tab:keff} and~\ref{tab:budgets}.
 \texttt{code/levels.py} and \texttt{code/split\char`\_test.py} compute the level errors and the split test of
 Section~\ref{sec:attrib}. \texttt{reproduce.sh} writes the sources of
-Tables~\ref{tab:keff}, \ref{tab:budgets} and~\ref{tab:attribution} and rebuilds
-Figures~\ref{fig:mechanism} to~\ref{fig:speccurve}. Tables~\ref{tab:permodulus}, \ref{tab:component},
-\ref{tab:crosssens} and~\ref{tab:sensitivity} are static sources shipped with the archive, and
+Tables~\ref{tab:keff}, \ref{tab:budgets}, \ref{tab:attribution}, \ref{tab:crosssens} and
+\ref{tab:sensitivity} and rebuilds
+Figures~\ref{fig:mechanism} to~\ref{fig:speccurve}. Tables~\ref{tab:permodulus} and
+\ref{tab:component} are static sources shipped with the archive, and
 Tables~\ref{tab:levels} and~\ref{tab:cellmeans} are set inline; Figure~\ref{fig:construction} is a
 static drawing.
 
