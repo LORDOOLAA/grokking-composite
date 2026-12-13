@@ -251,7 +251,8 @@ if ds:
             on_s, ci_s, shift, rf, rs, call))
     _cap = ('\\caption{\\textbf{Post-hoc sensitivity check, not the pre-registered analysis.} '
             'Onset under the pre-registered first-crossing estimator and under a smooth estimator, '
-            'which is the width where a logistic fit, with the ridge penalty at zero, to the per-seed '
+            'which is the width where a logistic fit, with a ridge penalty of $10^{-3}$ on both '
+            'coefficients, to the per-seed '
             'positive-delay indicator crosses probability $0.5$. Brackets are $95\\%%$ bootstrap '
             'intervals over seeds. $r_{\\rm first}$ uses the pre-registered offset '
             '$\\delta_{\\rm onset}=%+.3f$; $r_{\\rm smooth}$ uses the offset fitted on the primes '

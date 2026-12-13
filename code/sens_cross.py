@@ -347,7 +347,7 @@ _dpre = st.median([PR[n]['onset'] - PR[n]['cross'] for n in PRIMES])
 _f = lambda v: '$%+.3f$' % v
 _t5 = ('\\begin{table}[h!]\n\\centering\n'
  '\\caption{\\textbf{Post-hoc sensitivity check for the crossover estimator, not the pre-registered\n'
- 'analysis.} The smooth crossing is the width where a logistic fit, with the ridge penalty at zero, to the per-seed\n'
+ 'analysis.} The smooth crossing is the width where a logistic fit, with a ridge penalty of $10^{-3}$ on both coefficients, to the per-seed\n'
  'indicator $\\log_{10}T_{\\rm mem}>\\log_{10}T_{\\rm gen}$ crosses probability $0.5$. The smooth\n'
  'residual is quoted against the prime offset refitted under the same smooth estimator\n'
  '($\\delta=%.3f$); with the pre-registered $\\delta=%.3f$ held fixed it is %s dex, with $%d$\n'

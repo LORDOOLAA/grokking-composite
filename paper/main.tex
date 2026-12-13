@@ -40,7 +40,8 @@ modular arithmetic on primes; we test sixteen composite moduli under multiplicat
 pre-registered: law constants from the source paper, a baseline offset from four primes before any
 composite run, and fixed tolerance and attribution rules.
 
-The crossing transfers, a measurement not a count of moduli inside a tolerance, though a law with
+The prime-calibrated crossing prediction shows partial transfer to composite moduli, a measurement
+rather than a count of moduli inside a tolerance, though a law with
 $b=0.50$ and $K=0.75\,K_{\rm law}$ still puts its largest composite residual at $0.13$ dex, inside
 the tolerance, at all sixteen moduli. Inverting the law
 through all sixteen crossings gives an effective information budget of $0.67$ to $1.01$ times the
@@ -470,7 +471,10 @@ $n=105=3\cdot5\cdot7$ that is $123$ bits against $37{,}162$. Put into the same l
 crossing $0.86$ to $2.95$ dex lower, a factor of $7$ to $900$ in parameter count, and the measured
 crossings sit $0.8$ to $2.8$ dex above it. Every modulus where the two budgets differ excludes it by
 at least $0.8$ dex, which is $4.7$ times the pre-registered tolerance and ten times the measured
-scatter. The exclusion is not an artefact of the slope. Holding it at every modulus where the two
+scatter. What that rejects is the budget model as stated, a network that stores the prime-power
+sub-tables in place of the full table: it is not evidence against every representation that could
+exploit the factorisation, and a network that used the factorisation while still storing what the
+full table carries would not be distinguishable from the law here. The exclusion is not an artefact of the slope. Holding it at every modulus where the two
 budgets differ needs the local elasticity of the crossing, evaluated at the measured crossing, above
 $0.34$, against the $1.19$ to $1.69$ the law itself gives at the same point, a factor of three and a
 half. The margin
@@ -595,8 +599,9 @@ understates the uncertainty.
 costs it resolution (Section~\ref{sec:limitations}), so we asked whether a smoother estimator
 changes any of it. This is post-hoc: it was run after the pre-registered analysis, it uses the same runs and no new
 compute, and it does not replace the primary result.
-The alternative fits, per modulus, a logistic regression (ridge penalty at zero, $\lambda=0$; at
-$\lambda=0.1$ the prime offset moves to $+0.325$ and the comparison no longer holds) of the per-seed
+The alternative fits, per modulus, a logistic regression (a ridge penalty of $10^{-3}$ on both the
+intercept and the slope, with $\log_{10}P$ centred; at $\lambda=0.1$ the prime offset moves to
+$-0.658$ and the comparison no longer holds, and no penalty from $0$ to $10$ makes it positive) of the per-seed
 positive-delay indicator on $\log_{10}P$, and reports the width at which the fitted probability
 crosses one half. Three things follow, and Table~\ref{tab:sensitivity} in Appendix~\ref{app:speccurve}
 gives the per-modulus numbers. The non-monotonicity is a threshold effect rather than a reversion:
@@ -816,8 +821,9 @@ seeds.
 The crossing side of the comparison rests on a linear interpolation between adjacent cells, so it
 deserves the same check. We repeated the exercise of Section~\ref{sec:onset} on the crossing. The
 per-seed gap $\log_{10}T_{\rm mem}-\log_{10}T_{\rm gen}$ is formed from the matched task and
-random-label runs at the same width and seed, a logistic fit with the ridge penalty at zero is
-fitted to the indicator that the gap is positive against $\log_{10}P$, and the crossing is the width
+random-label runs at the same width and seed, a logistic fit with a ridge penalty of $10^{-3}$ on
+both coefficients is fitted to the indicator that the gap is positive against $\log_{10}P$, and the
+crossing is the width
 where the fitted probability is one half. This is post-hoc in the same sense as before: it uses the
 same runs and no new compute.
 

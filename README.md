@@ -37,9 +37,15 @@ prints and is the source the paper includes; `mktables.py` writes its own draft 
 not installed the table sources fall back to plain rules and still compile.
 
 This was tested on a clean unpack of this archive: `unzip`, `sh reproduce.sh`, under a minute, a
-25-page `paper/main.pdf`. The specification-curve step reads only the two ledgers and takes about a
+26-page `paper/main.pdf`. The specification-curve step reads only the two ledgers and takes about a
 second; it prints the numbers in Section 4.4 and Appendix C and writes both appendix tables and
 Figure 6. The analysis path takes no GPU and no network.
+
+The reproduction has two tiers, and only the first is in this archive. Everything from the ledgers
+to the figures, the tables and the PDF runs from `sh reproduce.sh` with the three Python packages
+and `pdflatex`. The training runs that produced the ledgers are not reproducible here: the driver
+needs a GPU and a checkout of the reference implementation, and the checkpoints and per-epoch
+curves were not kept.
 
 ## Software versions
 
@@ -84,8 +90,11 @@ censored and carries no `e_val98`.
 - Full per-epoch accuracy curves. The ledger records threshold epochs only.
 - The source paper's run databases, which are not public. This is a recipe-level reproduction, not
   an exact one; the paper says so and quantifies the gap on primes.
-- The Stage B environment record. The Stage B ledger carries wall time and timestamps per run, and
-  the paper reports the hardware used.
+- The Stage B environment record. No environment file was archived for the Stage B runs, so there
+  is none to ship. The only archived record is `data/environment_stageA.jsonl`, five entries covering
+  Stage A and the A2 top-width extension, and the paper uses it as the environment for the analysis
+  because the re-run that replaced the five Kaggle moduli ran on the same laptop under it. The
+  Stage B ledger carries wall time and a finish timestamp per run and no device field.
 
 ## Known artefacts
 
@@ -97,8 +106,8 @@ censored and carries no `e_val98`.
 - The onset estimator is grid-limited. The paper's Section 6 lists the consequences and Section 4.4
   reports a post-hoc smooth estimator that removes the two extreme values.
 - The crossing estimator is not grid-limited in the same way. Section 4.8 repeats the post-hoc check
-  for it: a smooth crossing moves a modulus by a median of 0.014 dex (maximum 0.039), against 0.274
-  dex (maximum 0.729) for the onset, so the crossover results do not depend on how the crossing is
+  for it: a smooth crossing moves a modulus by a median of 0.012 dex (maximum 0.039), against 0.265
+  dex (maximum 6.48) for the onset, so the crossover results do not depend on how the crossing is
   measured.
 
 ## Revision record
