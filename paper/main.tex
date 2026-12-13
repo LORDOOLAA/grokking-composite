@@ -96,7 +96,8 @@ fourteen widths and ten seeds each, with matched random-label runs for the memor
 timescale.
 
 Our results are mixed in a specific way, and the positive half of them is quantitative. The
-crossing transfers: inverting the law through the measured crossings recovers an effective
+prime-calibrated crossing prediction shows partial transfer to composite moduli: inverting the law
+through the measured crossings recovers an effective
 information budget of $0.85$ times the prime-calibrated value, with a range of $0.67$ to $1.01$ and
 no modulus more than $1\%$ above it, so on these moduli the law over-assigns the budget by about
 15 percent. That measurement is what rules out the alternative we most wanted to
@@ -534,11 +535,11 @@ Memorisation is not a power law in the source: $T_{\rm mem}=B\exp(\gamma K/CP)$ 
 log-log slope of $-\gamma K/(CP)$ in natural-log units, and where that slope is evaluated decides the
 comparison. At the three widest widths, where our fit is anchored, it runs from $-1.1$ at $n=143$ to
 $-1.9$ at $n=100$ (median $-1.5$); at $P=10^{L(n)}$ it would be $-2.4$ at $n=143$ and $-4.1$ at
-$n=98$. Those are tangents, and the measured $-2.22$ is a chord across the grid, so the two are not
+$n=98$. Those are tangents, and the measured $-2.21$ is a chord across the grid, so the two are not
 like for like. Fitted the same way over the same cells, the law's own curve gives a chord of $-3.19$
 (median over the moduli, range $-3.56$ to $-2.52$). On that comparison the measured memorisation
 curve is shallower than the law, not steeper: the composites and the primes agree with each other at
-$-2.22$, and both fall well short of the law's chord. The direction of the mismatch therefore
+$-2.21$ and $-2.22$, and both fall well short of the law's chord. The direction of the mismatch therefore
 depends on the evaluation point, shallower than the law as a chord across the grid and steeper than
 the law's tangent at the crossing, and we do not read the memorisation comparison as a refutation
 either way.
@@ -1085,10 +1086,9 @@ Section~\ref{sec:spread} are computed by \texttt{code/keff.py}, which reads only
 the printed law constants, and which writes the sources of Tables~\ref{tab:keff} and~\ref{tab:budgets}.
 \texttt{code/levels.py} and \texttt{code/split\char`\_test.py} compute the level errors and the split test of
 Section~\ref{sec:attrib}. \texttt{reproduce.sh} writes the sources of
-Tables~\ref{tab:keff}, \ref{tab:budgets}, \ref{tab:attribution}, \ref{tab:crosssens} and
-\ref{tab:sensitivity} and rebuilds
-Figures~\ref{fig:mechanism} to~\ref{fig:speccurve}. Tables~\ref{tab:permodulus} and
-\ref{tab:component} are static sources shipped with the archive, and
+Tables~\ref{tab:keff} to~\ref{tab:sensitivity} and rebuilds
+Figures~\ref{fig:mechanism} to~\ref{fig:speccurve}. Table~\ref{tab:permodulus} is a static source
+shipped with the archive, and
 Tables~\ref{tab:levels} and~\ref{tab:cellmeans} are set inline; Figure~\ref{fig:construction} is a
 static drawing.
 

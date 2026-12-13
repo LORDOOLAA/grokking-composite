@@ -4,8 +4,8 @@ Data, code and manuscript for a pre-registered test of the Song and Ye capacity 
 composite moduli under multiplication.
 
 Every number in the paper is computed from `data/` by the scripts here, and one command runs the
-whole chain: it rebuilds the figures and the generated table sources, then compiles the paper. Four
-table sources and Figure 1 are static files shipped with the archive, as the paper says. No GPU, no
+whole chain: it rebuilds the figures and the generated table sources, then compiles the paper. One
+table source and Figure 1 are static files shipped with the archive, as the paper says. No GPU, no
 network, about a minute.
 
 ## Layout
@@ -17,7 +17,7 @@ network, about a minute.
 | `data/ledger_stageA.jsonl` | the Stage A ledger (prime multiplication), used for the baseline offsets |
 | `data/environment_stageA.jsonl` | hardware and library record for the Stage A runs |
 | `pipeline/` | the code that produced the runs: `runner.py` (resumable driver), `law.py` (published law constants, nothing fitted), `analyze.py` (the pre-registered estimators), `timing.py`, `verify_stageB.py`, `kaggle_driver.py`, and the Kaggle notebook |
-| `code/` | the analysis and the artefacts: `an_stageB.py`, `figdata.py`, `makefigs.py`, `fixfigs.py`, `mktables.py`, `sens.py`, `sens_cross.py`, `keff.py` (the effective information budget, the variance decomposition and the sources of Tables 2 and 3), `levels.py` (the level errors at the measured crossing, quoted in the Discussion), `split_test.py` (the held-out prediction and the ten-covariate split test of Section 4.5), and `speccurve/`, the specification curve behind Section 4.4 and Appendix C (`sc.py` builds the grid and the residual matrix from the ledgers, `sc2.py` computes both populations, the appendix tables and Figure 6) |
+| `code/` | the analysis and the artefacts: `an_stageB.py`, `figdata.py`, `makefigs.py`, `fixfigs.py`, `mktables.py`, `sens.py`, `sens_cross.py`, `keff.py` (the effective information budget, the variance decomposition and the sources of Tables 2 and 3), `levels.py` (the level errors at the measured crossing, quoted in the Discussion), `split_test.py` (the held-out prediction and the ten-covariate split test of Section 4.5), `component_table.py` (the component-law table, Table 4, from the ledgers), and `speccurve/`, the specification curve behind Section 4.4 and Appendix C (`sc.py` builds the grid and the residual matrix from the ledgers, `sc2.py` computes both populations, the appendix tables and Figure 6) |
 | `paper/` | `main.tex`, `main.pdf`, the five numbered figures as PDF and PNG, the specification curve as PNG, and the table sources |
 
 ## Reproduce

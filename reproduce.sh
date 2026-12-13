@@ -1,7 +1,7 @@
 #!/bin/sh
 # Rebuilds the figures and the generated table sources from the ledgers in data/, then compiles the PDF.
-# Figure 1 and the table sources that ship static (Tables 1, 4, 6 and 7) are files in this archive and
-# are not rebuilt here; the paper's Reproducibility section says the same.
+# Figure 1 and Table 1 are static files in this archive and are not rebuilt here; the paper's
+# Reproducibility section says the same.
 # Requires python3 with numpy, matplotlib and scipy, and pdflatex. No GPU, no network.
 set -e
 cd "$(dirname "$0")"
@@ -31,6 +31,9 @@ python3 code/levels.py
 
 echo "[5d/9] the split test behind Section 4.5, printed (held-out prediction, ten covariates)"
 python3 code/split_test.py
+
+echo "[5e/9] the component-law table (Table 4)"
+python3 code/component_table.py
 
 echo "[6/9] the specification curve: grid, residual matrix, both populations, the Table 8 and Table 9 files (both set inline in the paper) and Figure 6"
 cd code/speccurve
