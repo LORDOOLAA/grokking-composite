@@ -1,6 +1,6 @@
 # Pre-registered predictions: does the Song and Ye crossover law survive composite moduli?
 
-Status: DRAFT. Not yet committed. Nothing in the composite grid has been run. The only runs so far are Gate 1 (division, p = 97, 113, 139) and a p = 13 smoke test.
+Status: COMMITTED. Nothing in the composite grid has been run. The only runs so far are Gate 1 (division, p = 97, 113, 139) and a p = 13 smoke test.
 
 Question. Song and Ye (arXiv 2605.09724 v3) predict the grokking onset for prime p from the crossover of two fitted laws. For multiplication modulo composite n, does that prediction still hold? If it breaks, does the size of the break track omega(n), the number of distinct prime factors, or z(n), the fraction of zero-divisor pairs?
 

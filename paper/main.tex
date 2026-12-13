@@ -186,12 +186,20 @@ For a modulus $n$ the task is multiplication modulo $n$: given a pair $(a,b)$ wi
 $0\le a,b<n$, predict $ab \bmod n$. The full multiplication table has $n^2$ pairs. A fixed
 random half is used for training and the complement for validation, so the network must
 interpolate the operation rather than memorise the table it is scored on. The loss is
-cross-entropy over $n$ logits, and the reported accuracies are exact-match on the two splits.
+cross-entropy over $n+2$ logits, and the reported accuracies are exact-match on the two splits.
 
-Memorisation is measured on a matched random-label task: the same inputs, the same split, the
-same budget, with the labels replaced by a fixed random permutation of $\{0,\dots,n-1\}$. On
-that task generalisation is impossible by construction, so the epoch at which training accuracy
-saturates measures how long the network takes to store the same number of input-output pairs.
+Memorisation is measured on a matched random-label task: the same architecture, the same recipe
+and the same width grid, and the same number of training pairs as the task's training half,
+$\lfloor n^{2}/2\rfloor$, with the inputs drawn uniformly at random from the $n+2$ token vocabulary
+and the targets drawn independently and uniformly from the same $n+2$ classes. Nothing in the input
+predicts the target, so generalisation is impossible by construction and the only way to fit the
+sample is to store it; the epoch at which training accuracy saturates is then the time the network
+takes to store that many pairs, with no learnable structure to help it. The construction is the
+reference implementation's own memorisation control
+(\texttt{grokking\_capacity.experiments.speed}, commit \texttt{154fbf2}), run unmodified, which is
+what makes $T_{\rm mem}$ comparable with the source paper's. It also carries $\log_{2}(n+2)$ bits
+per pair, the factor that appears in $K$; a permutation of the $n$ labels would have carried
+$\log_{2}n$ instead, which is not the quantity $K$ counts.
 
 \subsection{Model and recipe}
 
